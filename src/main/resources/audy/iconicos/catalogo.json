@@ -1,0 +1,166 @@
+{
+  "fuente": "Apple Music 100 Best Albums (2024)",
+  "ranking": "https://100best.music.apple.com/",
+  "albumes": [
+    {
+      "puesto": 1,
+      "artista": "Lauryn Hill",
+      "album": "The Miseducation of Lauryn Hill",
+      "mbid": "8691d12c-abd8-385c-b1eb-d841190124f7",
+      "url": "https://coverartarchive.org/release-group/8691d12c-abd8-385c-b1eb-d841190124f7/front-250",
+      "archivo": "01.jpg"
+    },
+    {
+      "puesto": 2,
+      "artista": "Michael Jackson",
+      "album": "Thriller",
+      "mbid": "f32fab67-77dd-3937-addc-9062e28e4c37",
+      "url": "https://coverartarchive.org/release-group/f32fab67-77dd-3937-addc-9062e28e4c37/front-250",
+      "archivo": "02.jpg"
+    },
+    {
+      "puesto": 3,
+      "artista": "The Beatles",
+      "album": "Abbey Road",
+      "mbid": "9162580e-5df4-32de-80cc-f45a8d8a9b1d",
+      "url": "https://coverartarchive.org/release-group/9162580e-5df4-32de-80cc-f45a8d8a9b1d/front-250",
+      "archivo": "03.jpg"
+    },
+    {
+      "puesto": 4,
+      "artista": "Prince and The Revolution",
+      "album": "Purple Rain",
+      "mbid": "b93a7c47-a6d4-33f2-9034-53fdd991f4ba",
+      "url": "https://coverartarchive.org/release-group/b93a7c47-a6d4-33f2-9034-53fdd991f4ba/front-250",
+      "archivo": "04.jpg"
+    },
+    {
+      "puesto": 5,
+      "artista": "Frank Ocean",
+      "album": "Blonde",
+      "mbid": "0da340a0-6ad7-4fc2-a272-6f94393a7831",
+      "url": "https://coverartarchive.org/release-group/0da340a0-6ad7-4fc2-a272-6f94393a7831/front-250",
+      "archivo": "05.jpg"
+    },
+    {
+      "puesto": 6,
+      "artista": "Stevie Wonder",
+      "album": "Songs in the Key of Life",
+      "mbid": "ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f",
+      "url": "https://coverartarchive.org/release-group/ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f/front-250",
+      "archivo": "06.jpg"
+    },
+    {
+      "puesto": 7,
+      "artista": "Kendrick Lamar",
+      "album": "good kid, m.A.A.d city",
+      "mbid": "499c19c8-0dab-4824-884b-6191d145e95b",
+      "url": "https://coverartarchive.org/release-group/499c19c8-0dab-4824-884b-6191d145e95b/front-250",
+      "archivo": "07.jpg"
+    },
+    {
+      "puesto": 8,
+      "artista": "Amy Winehouse",
+      "album": "Back to Black",
+      "mbid": "6eac2e57-ee50-36f8-b0c4-c4c847a2c098",
+      "url": "https://coverartarchive.org/release-group/6eac2e57-ee50-36f8-b0c4-c4c847a2c098/front-250",
+      "archivo": "08.jpg"
+    },
+    {
+      "puesto": 9,
+      "artista": "Nirvana",
+      "album": "Nevermind",
+      "mbid": "1b022e01-4da6-387b-8658-8678046e4cef",
+      "url": "https://coverartarchive.org/release-group/1b022e01-4da6-387b-8658-8678046e4cef/front-250",
+      "archivo": "09.jpg"
+    },
+    {
+      "puesto": 10,
+      "artista": "Beyoncé",
+      "album": "Lemonade",
+      "mbid": "c1f22e07-7bdf-4a4f-8b50-7747c1091ef6",
+      "url": "https://coverartarchive.org/release-group/c1f22e07-7bdf-4a4f-8b50-7747c1091ef6/front-250",
+      "archivo": "10.jpg"
+    },
+    {
+      "puesto": 11,
+      "artista": "Fleetwood Mac",
+      "album": "Rumours",
+      "mbid": "416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6",
+      "url": "https://coverartarchive.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6/front-250",
+      "archivo": "11.jpg"
+    },
+    {
+      "puesto": 12,
+      "artista": "Radiohead",
+      "album": "OK Computer",
+      "mbid": "b1392450-e666-3926-a536-22c65f834433",
+      "url": "https://coverartarchive.org/release-group/b1392450-e666-3926-a536-22c65f834433/front-250",
+      "archivo": "12.jpg"
+    },
+    {
+      "puesto": 13,
+      "artista": "Jay-Z",
+      "album": "The Blueprint",
+      "mbid": "11ae8c9c-27c1-3308-9761-edb87c8f54ea",
+      "url": "https://coverartarchive.org/release-group/11ae8c9c-27c1-3308-9761-edb87c8f54ea/front-250",
+      "archivo": "13.jpg"
+    },
+    {
+      "puesto": 14,
+      "artista": "Bob Dylan",
+      "album": "Highway 61 Revisited",
+      "mbid": "fb48b1dc-412f-36aa-8820-1023c08c46c6",
+      "url": "https://coverartarchive.org/release-group/fb48b1dc-412f-36aa-8820-1023c08c46c6/front-250",
+      "archivo": "14.jpg"
+    },
+    {
+      "puesto": 15,
+      "artista": "Adele",
+      "album": "21",
+      "mbid": "e4174758-d333-4a8e-a31f-dd0edd51518e",
+      "url": "https://coverartarchive.org/release-group/e4174758-d333-4a8e-a31f-dd0edd51518e/front-250",
+      "archivo": "15.jpg"
+    },
+    {
+      "puesto": 16,
+      "artista": "Joni Mitchell",
+      "album": "Blue",
+      "mbid": "42d725fb-a8b7-388c-8866-3b02789af326",
+      "url": "https://coverartarchive.org/release-group/42d725fb-a8b7-388c-8866-3b02789af326/front-250",
+      "archivo": "16.jpg"
+    },
+    {
+      "puesto": 17,
+      "artista": "Marvin Gaye",
+      "album": "What’s Going On",
+      "mbid": "c1fa4d2c-ec62-37d5-b01d-6df7f8fd2c90",
+      "url": "https://coverartarchive.org/release-group/c1fa4d2c-ec62-37d5-b01d-6df7f8fd2c90/front-250",
+      "archivo": "17.jpg"
+    },
+    {
+      "puesto": 18,
+      "artista": "Taylor Swift",
+      "album": "1989 (Taylor’s Version)",
+      "mbid": "1c4770b3-b7a3-4d44-a7a9-8e2dbb74b85a",
+      "url": "https://coverartarchive.org/release-group/1c4770b3-b7a3-4d44-a7a9-8e2dbb74b85a/front-250",
+      "archivo": "18.jpg"
+    },
+    {
+      "puesto": 19,
+      "artista": "Dr. Dre",
+      "album": "The Chronic",
+      "mbid": "ad444843-7160-33d7-b0c9-fc99f2c14a99",
+      "url": "https://coverartarchive.org/release-group/ad444843-7160-33d7-b0c9-fc99f2c14a99/front-250",
+      "archivo": "19.jpg"
+    },
+    {
+      "puesto": 20,
+      "artista": "The Beach Boys",
+      "album": "Pet Sounds",
+      "mbid": "fdd96703-7b21-365e-bdea-38029fbeb84e",
+      "url": "https://coverartarchive.org/release-group/fdd96703-7b21-365e-bdea-38029fbeb84e/front-250",
+      "archivo": "20.jpg"
+    }
+  ]
+}

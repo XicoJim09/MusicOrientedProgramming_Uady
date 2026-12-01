@@ -13,6 +13,7 @@ import java.net.URI;
  */
 public class DetailPanel extends JPanel {
 
+    private final JPanel art = UIHelper.column();
     private final JLabel titleLabel;
     private final JLabel artistLabel;
     private final JLabel popularityLabel;
@@ -31,33 +32,33 @@ public class DetailPanel extends JPanel {
         header.setLayout(new BorderLayout());
         header.setBorder(BorderFactory.createEmptyBorder(20, 30, 10, 30));
 
-        JLabel headerTitle = UIHelper.createLabel("Song Details", UIHelper.HEADING_FONT, UIHelper.TEXT_PRIMARY);
+        JLabel headerTitle = UIHelper.createLabel("", UIHelper.HEADING_FONT, UIHelper.TEXT_PRIMARY);
 
         JPanel headerBtns = UIHelper.createPanel(UIHelper.BG_PRIMARY);
         headerBtns.setLayout(new FlowLayout(FlowLayout.RIGHT));
-        JButton backBtn = UIHelper.createButton("\u2190 Back", UIHelper.BG_SECONDARY, UIHelper.TEXT_PRIMARY);
-        backBtn.setPreferredSize(new Dimension(100, 35));
+        JButton backBtn = UIHelper.createButton("← Volver a recomendaciones", Color.WHITE, UIHelper.TEXT_PRIMARY);
+        backBtn.setPreferredSize(new Dimension(215, 35));
         backBtn.addActionListener(e -> { if (onBack != null) onBack.run(); });
-        JButton homeBtn = UIHelper.createButton("Home", UIHelper.BG_DARK, Color.WHITE);
+        JButton homeBtn = UIHelper.createButton("Inicio", UIHelper.BG_DARK, Color.WHITE);
         homeBtn.setPreferredSize(new Dimension(100, 35));
         homeBtn.addActionListener(e -> { if (onBackHome != null) onBackHome.run(); });
         headerBtns.add(backBtn);
         headerBtns.add(homeBtn);
 
         header.add(headerTitle, BorderLayout.WEST);
-        header.add(headerBtns, BorderLayout.EAST);
+        header.add(headerBtns, BorderLayout.WEST);
 
         // --- Card ---
         JPanel content = UIHelper.createPanel(UIHelper.BG_PRIMARY);
         content.setLayout(new GridBagLayout());
 
-        JPanel card = UIHelper.createPanel(UIHelper.BG_SECONDARY);
+        JPanel card = UIHelper.createPanel(Color.WHITE);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(UIHelper.BORDER, 1),
+                BorderFactory.createEmptyBorder(),
                 BorderFactory.createEmptyBorder(30, 40, 30, 40)
         ));
-        card.setPreferredSize(new Dimension(520, 340));
+        card.setPreferredSize(new Dimension(438, 294));
 
         titleLabel      = UIHelper.createLabel("", new Font("SansSerif", Font.BOLD, 22), UIHelper.TEXT_PRIMARY);
         artistLabel     = UIHelper.createLabel("", UIHelper.HEADING_FONT, UIHelper.TEXT_SECONDARY);
@@ -70,14 +71,16 @@ public class DetailPanel extends JPanel {
         genresLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         playerButton  = UIHelper.createButton("Open in Deezer \u2197", UIHelper.ACCENT, Color.WHITE);
-        previewButton = UIHelper.createButton("Play Preview \u25B6", UIHelper.BG_DARK, Color.WHITE);
+        previewButton = UIHelper.createButton("Vista previa \u25B6", UIHelper.BG_DARK, Color.WHITE);
 
-        JPanel buttons = UIHelper.createPanel(UIHelper.BG_SECONDARY);
+        JPanel buttons = UIHelper.createPanel(Color.WHITE);
         buttons.setLayout(new FlowLayout(FlowLayout.LEFT, 12, 0));
         buttons.setAlignmentX(Component.LEFT_ALIGNMENT);
         buttons.add(playerButton);
         buttons.add(previewButton);
 
+        card.add(UIHelper.caption("DESCUBRIMIENTO ENCONTRADO"));
+        card.add(Box.createVerticalStrut(12));
         card.add(titleLabel);
         card.add(Box.createVerticalStrut(8));
         card.add(artistLabel);
@@ -87,10 +90,13 @@ public class DetailPanel extends JPanel {
         card.add(genresLabel);
         card.add(Box.createVerticalStrut(25));
         card.add(buttons);
+        content.add(art);
         content.add(card);
 
-        add(header, BorderLayout.NORTH);
-        add(content, BorderLayout.CENTER);
+        JPanel body = new JPanel(new BorderLayout());
+        body.add(header, BorderLayout.NORTH);
+        body.add(content);
+        add(UIHelper.frame(body, true));
     }
 
     // --- Public API ---
@@ -102,19 +108,19 @@ public class DetailPanel extends JPanel {
     public void setTrack(Track track) {
         titleLabel.setText(track.getTitle());
         artistLabel.setText(track.getArtist().getName());
-        popularityLabel.setText("Popularity: " + track.getPopularity() + " / 100");
+        popularityLabel.setText("Popularidad: " + track.getPopularity() + " / 100");
         genresLabel.setText(track.getGenres() != null && !track.getGenres().isEmpty()
-                ? "Genres: " + String.join(", ", track.getGenres())
-                : "Source: Deezer Music API");
+                ? "Géneros: " + String.join(", ", track.getGenres())
+                : "Fuente: Deezer");
 
         // Dynamic player button label
         String playerUrl = track.getPlayerUrl();
         if (playerUrl != null && playerUrl.contains("deezer.com")) {
-            playerButton.setText("Open on Deezer \u2197");
+            playerButton.setText("Escuchar en Deezer \u2197");
         } else if (playerUrl != null && playerUrl.contains("spotify.com")) {
-            playerButton.setText("Open on Spotify \u2197");
+            playerButton.setText("Escuchar en Spotify \u2197");
         } else {
-            playerButton.setText("Play Track \u2197");
+            playerButton.setText("Escuchar \u2197");
         }
 
         // Rewire player button
@@ -133,6 +139,13 @@ public class DetailPanel extends JPanel {
         if (hasPreview) {
             previewButton.addActionListener(e -> openUrl(track.getPreviewUrl()));
         }
+    }
+
+    public void prepare(Track track, Runnable ready) {
+        art.removeAll();
+        art.add(MatchesPanel.cover(track, 220, ready));
+        art.revalidate();
+        art.repaint();
     }
 
     private void openUrl(String url) {

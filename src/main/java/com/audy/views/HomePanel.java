@@ -24,7 +24,7 @@ import java.util.function.Consumer;
  */
 public class HomePanel extends JPanel {
 
-    private static final String PLACEHOLDER = "Search for a song\u2026";
+    private static final String PLACEHOLDER = "Busca una canción\u2026";
 
     private final JTextField searchField;
     private JWindow predictWindow;
@@ -41,28 +41,13 @@ public class HomePanel extends JPanel {
         JPanel center = UIHelper.createPanel(UIHelper.BG_PRIMARY);
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
 
-        // --- Logo ---
-        JLabel logo = UIHelper.createLabel("AUDY", UIHelper.TITLE_FONT, UIHelper.TEXT_PRIMARY);
-        logo.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        JLabel subtitle = UIHelper.createLabel("Music Discovery System",
-                UIHelper.BODY_FONT, UIHelper.TEXT_SECONDARY);
-        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        JLabel desc = UIHelper.createLabel(
-                "<html><div style='text-align:center;width:420px'>"
-                + "Enter a song you like to discover similar music, genres, and artists you might enjoy."
-                + "</div></html>",
-                UIHelper.SMALL_FONT, UIHelper.TEXT_SECONDARY);
-        desc.setAlignmentX(Component.CENTER_ALIGNMENT);
-
         // --- Search bar ---
         JPanel searchRow = UIHelper.createPanel(UIHelper.BG_PRIMARY);
         searchRow.setLayout(new FlowLayout(FlowLayout.CENTER));
 
         searchField = UIHelper.createSearchField(PLACEHOLDER);
 
-        JButton searchBtn = UIHelper.createButton("Search", UIHelper.ACCENT, Color.WHITE);
+        JButton searchBtn = UIHelper.createButton("Buscar", UIHelper.ACCENT, Color.WHITE);
         searchBtn.setPreferredSize(new Dimension(110, 40));
 
         searchRow.add(searchField);
@@ -119,15 +104,25 @@ public class HomePanel extends JPanel {
         });
 
         // --- Layout ---
-        center.add(Box.createVerticalStrut(20));
-        center.add(logo);
-        center.add(Box.createVerticalStrut(6));
-        center.add(subtitle);
-        center.add(Box.createVerticalStrut(20));
-        center.add(desc);
-        center.add(Box.createVerticalStrut(30));
+        JLabel motto = UIHelper.caption("ENCUENTRA TU SIGUIENTE CANCIÓN");
+        motto.setAlignmentX(CENTER_ALIGNMENT);
+        center.add(motto);
+        center.add(Box.createVerticalStrut(12));
+        center.add(new AnimatedArtwork("inicio", 450, 158));
+        center.add(Box.createVerticalStrut(14));
         center.add(searchRow);
-        add(center);
+        JLabel hint = UIHelper.caption("Escribe algo, una canción y descubre qué escuchar después.");
+        hint.setAlignmentX(CENTER_ALIGNMENT);
+        center.add(hint);
+        JPanel stage = new JPanel(new GridBagLayout());
+        stage.setBackground(Color.WHITE);
+        stage.add(center);
+        GridBagConstraints dog = new GridBagConstraints();
+        dog.gridx = 1;
+        dog.anchor = GridBagConstraints.SOUTH;
+        stage.add(UIHelper.graphic("mascota", 56, 63), dog);
+        setLayout(new BorderLayout());
+        add(UIHelper.frame(stage, false));
     }
 
     private void ensurePredictWindow() {
@@ -138,7 +133,7 @@ public class HomePanel extends JPanel {
 
             predictContainer = new JPanel();
             predictContainer.setLayout(new BoxLayout(predictContainer, BoxLayout.Y_AXIS));
-            predictContainer.setBackground(UIHelper.BG_SECONDARY);
+            predictContainer.setBackground(Color.WHITE);
             predictContainer.setBorder(BorderFactory.createLineBorder(UIHelper.BORDER, 1));
 
             predictWindow.setContentPane(predictContainer);
@@ -172,8 +167,8 @@ public class HomePanel extends JPanel {
 
         if (tracks == null || tracks.isEmpty()) {
             JPanel emptyItem = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 8));
-            emptyItem.setBackground(UIHelper.BG_SECONDARY);
-            JLabel label = UIHelper.createLabel("No matches found", UIHelper.SMALL_FONT, UIHelper.TEXT_SECONDARY);
+            emptyItem.setBackground(Color.WHITE);
+            JLabel label = UIHelper.createLabel("No encontramos sugerencias.", UIHelper.SMALL_FONT, UIHelper.TEXT_SECONDARY);
             emptyItem.add(label);
             predictContainer.add(emptyItem);
         } else {
@@ -196,7 +191,7 @@ public class HomePanel extends JPanel {
 
     private JPanel buildPredictionRow(Track track) {
         JPanel row = new JPanel(new BorderLayout(10, 0));
-        row.setBackground(UIHelper.BG_SECONDARY);
+        row.setBackground(Color.WHITE);
         row.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 0, 1, 0, UIHelper.BORDER),
                 BorderFactory.createEmptyBorder(7, 12, 7, 12)
@@ -205,18 +200,18 @@ public class HomePanel extends JPanel {
 
         JPanel textCol = new JPanel();
         textCol.setLayout(new BoxLayout(textCol, BoxLayout.Y_AXIS));
-        textCol.setBackground(UIHelper.BG_SECONDARY);
+        textCol.setBackground(Color.WHITE);
 
         JLabel titleLbl = UIHelper.createLabel(track.getTitle(), UIHelper.BODY_FONT, UIHelper.TEXT_PRIMARY);
         JLabel artistLbl = UIHelper.createLabel(track.getArtist().getName(), UIHelper.SMALL_FONT, UIHelper.TEXT_SECONDARY);
         textCol.add(titleLbl);
         textCol.add(artistLbl);
 
-        JLabel popBadge = UIHelper.createLabel("Pop: " + track.getPopularity(), UIHelper.SMALL_FONT, UIHelper.ACCENT);
-        popBadge.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 4));
-
+        JLabel art = MatchesPanel.cover(track, 34);
+        JLabel arrow = UIHelper.caption("↗");
+        row.add(art, BorderLayout.WEST);
         row.add(textCol, BorderLayout.CENTER);
-        row.add(popBadge, BorderLayout.EAST);
+        row.add(arrow, BorderLayout.EAST);
 
         Runnable doSelect = () -> {
             hidePredictions();
@@ -238,15 +233,17 @@ public class HomePanel extends JPanel {
             }
             @Override
             public void mouseExited(MouseEvent e) {
-                row.setBackground(UIHelper.BG_SECONDARY);
-                textCol.setBackground(UIHelper.BG_SECONDARY);
+                row.setBackground(Color.WHITE);
+                textCol.setBackground(Color.WHITE);
             }
         };
 
         row.addMouseListener(ma);
         titleLbl.addMouseListener(ma);
         artistLbl.addMouseListener(ma);
-        popBadge.addMouseListener(ma);
+        art.addMouseListener(ma);
+        textCol.addMouseListener(ma);
+        arrow.addMouseListener(ma);
 
         return row;
     }
@@ -266,9 +263,14 @@ public class HomePanel extends JPanel {
         predictContainer.removeAll();
 
         JPanel errPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 8));
-        errPanel.setBackground(UIHelper.BG_SECONDARY);
+        errPanel.setBackground(Color.WHITE);
         JLabel err = UIHelper.createLabel("\u26A0 " + message, UIHelper.SMALL_FONT, UIHelper.ERROR_RED);
+        err.setText("Algo salió mal. Intenta de nuevo.");
+        JButton retry = UIHelper.createButton("Reintentar", UIHelper.ACCENT, Color.WHITE);
+        retry.setFocusable(false);
+        retry.addActionListener(e -> firePredict());
         errPanel.add(err);
+        errPanel.add(retry);
         predictContainer.add(errPanel);
 
         Point loc = searchField.getLocationOnScreen();
@@ -299,7 +301,7 @@ public class HomePanel extends JPanel {
 
     private void firePredict() {
         String text = getSearchText();
-        if (text.length() >= 2 && onPredictiveSearch != null) {
+        if (onPredictiveSearch != null) {
             onPredictiveSearch.accept(text);
         } else {
             hidePredictions();

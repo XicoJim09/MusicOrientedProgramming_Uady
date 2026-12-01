@@ -48,7 +48,7 @@ public class MainFrame extends JFrame {
         matchesPanel           = new MatchesPanel();
         recommendationsPanel   = new RecommendationsPanel();
         detailPanel            = new DetailPanel();
-        loadingPanel           = buildLoadingPanel("Loading\u2026");
+        loadingPanel           = buildLoadingPanel("11");
         errorPanel             = buildErrorPanel("An error occurred.");
 
         contentPanel.add(homePanel,              HOME);
@@ -113,17 +113,15 @@ public class MainFrame extends JFrame {
         JPanel center = UIHelper.createPanel(UIHelper.BG_PRIMARY);
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
 
-        JLabel icon = UIHelper.createLabel("\u266B", new Font("SansSerif", Font.PLAIN, 52), UIHelper.ACCENT);
-        icon.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        JLabel msg = UIHelper.createLabel(message, UIHelper.HEADING_FONT, UIHelper.TEXT_PRIMARY);
+        JComponent icon = new AnimatedArtwork(message, 210, 210);
+        JLabel msg = UIHelper.caption("Un momento. Estamos preparando tu música.");
         msg.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         center.add(icon);
         center.add(Box.createVerticalStrut(20));
         center.add(msg);
         panel.add(center);
-        return panel;
+        return UIHelper.frame(panel, true);
     }
 
     private JPanel buildErrorPanel(String message) {
@@ -133,21 +131,18 @@ public class MainFrame extends JFrame {
         JPanel center = UIHelper.createPanel(UIHelper.BG_PRIMARY);
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
 
-        JLabel icon = UIHelper.createLabel("\u26A0", new Font("SansSerif", Font.PLAIN, 52), UIHelper.ERROR_RED);
-        icon.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        JLabel msg = UIHelper.createLabel(
-                "<html><div style='text-align:center;width:340px'>" + message + "</div></html>",
-                UIHelper.BODY_FONT, UIHelper.TEXT_PRIMARY);
+        JLabel icon = UIHelper.graphic("error", 128, 100);
+        JLabel msg = UIHelper.createLabel("Algo salió mal.", UIHelper.HEADING_FONT, UIHelper.TEXT_PRIMARY);
+        msg.setToolTipText(message);
         msg.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JPanel buttons = UIHelper.createPanel(UIHelper.BG_PRIMARY);
         buttons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
 
-        JButton retryBtn = UIHelper.createButton("Retry", UIHelper.ACCENT, Color.WHITE);
+        JButton retryBtn = UIHelper.createButton("Reintentar", UIHelper.ACCENT, Color.WHITE);
         retryBtn.addActionListener(e -> { if (retryAction != null) retryAction.run(); });
 
-        JButton homeBtn = UIHelper.createButton("Home", UIHelper.BG_DARK, Color.WHITE);
+        JButton homeBtn = UIHelper.createButton("Volver al inicio", UIHelper.BG_DARK, Color.WHITE);
         homeBtn.addActionListener(e -> showScreen(HOME));
 
         buttons.add(retryBtn);
@@ -159,6 +154,6 @@ public class MainFrame extends JFrame {
         center.add(Box.createVerticalStrut(25));
         center.add(buttons);
         panel.add(center);
-        return panel;
+        return UIHelper.frame(panel, true);
     }
 }

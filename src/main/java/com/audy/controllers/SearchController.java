@@ -34,6 +34,7 @@ public class SearchController {
 
         // RF-03: Full search on Enter
         mainFrame.getHomePanel().setOnSearch(this::handleSearch);
+        mainFrame.getMatchesPanel().setOnSearch(this::handleSearch);
 
         // RF-04: Track selected from predict dropdown
         mainFrame.getHomePanel().setOnTrackSelected(this::handleTrackFromPredict);
@@ -51,6 +52,7 @@ public class SearchController {
             debounceTimer.stop();
         }
         final int seq = ++currentPredictSeq;
+        if (partialText.length() < 2) return;
         debounceTimer = new Timer(350, e -> {
             new SwingWorker<List<Track>, Void>() {
                 @Override protected List<Track> doInBackground() throws Exception {
@@ -60,11 +62,7 @@ public class SearchController {
                     try {
                         if (seq != currentPredictSeq) return; // Stale query, discard
                         List<Track> suggestions = get();
-                        if (suggestions != null && !suggestions.isEmpty()) {
-                            mainFrame.getHomePanel().showPredictions(suggestions);
-                        } else {
-                            mainFrame.getHomePanel().hidePredictions();
-                        }
+                        mainFrame.getHomePanel().showPredictions(suggestions);
                     } catch (Exception ex) {
                         if (seq == currentPredictSeq) {
                             mainFrame.getHomePanel().showPredictError(extractMessage(ex));
@@ -81,7 +79,7 @@ public class SearchController {
     private void handleSearch(String query) {
         if (debounceTimer != null) debounceTimer.stop();
         mainFrame.getHomePanel().hidePredictions();
-        mainFrame.showLoading("Searching for \u201C" + query + "\u201D\u2026");
+        mainFrame.showLoading("11");
 
         new SwingWorker<List<Track>, Void>() {
             @Override protected List<Track> doInBackground() throws Exception {

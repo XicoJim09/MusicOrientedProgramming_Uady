@@ -15,8 +15,8 @@ public class UIHelper {
     public static final Color BG_DARK        = new Color(30, 30, 30);
     public static final Color TEXT_PRIMARY    = new Color(30, 30, 30);
     public static final Color TEXT_SECONDARY  = new Color(120, 120, 120);
-    public static final Color ACCENT         = new Color(29, 185, 84);     // Spotify green
-    public static final Color ERROR_RED      = new Color(220, 53, 69);
+    public static final Color ACCENT         = BG_DARK;
+    public static final Color ERROR_RED      = TEXT_PRIMARY;
     public static final Color BORDER         = new Color(220, 220, 220);
     public static final Color HOVER          = new Color(235, 235, 235);
 
@@ -33,9 +33,52 @@ public class UIHelper {
 
     private UIHelper() {} // Prevent instantiation
 
+    static JLabel graphic(String name, int width, int height) {
+        java.net.URL url = UIHelper.class.getResource("/audy/" + name + ".png");
+        JLabel image = new JLabel();
+        ImageIcon source = url != null ? new ImageIcon(url)
+                : new ImageIcon("src/main/resources/audy/" + name + ".png");
+        if (source.getIconWidth() > 0) image.setIcon(new ImageIcon(source.getImage()
+                .getScaledInstance(width, height, Image.SCALE_SMOOTH)));
+        image.setAlignmentX(Component.CENTER_ALIGNMENT);
+        return image;
+    }
+
+    static JPanel column() {
+        JPanel panel = createPanel(Color.WHITE);
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+        return panel;
+    }
+
+    static JLabel caption(String text) {
+        return createLabel(text, SMALL_FONT, TEXT_SECONDARY);
+    }
+
+    static JPanel frame(JPanel body, boolean branded) {
+        JPanel page = new JPanel(new BorderLayout());
+        if (branded) {
+            JPanel head = createPanel(Color.WHITE);
+            head.setLayout(new FlowLayout(FlowLayout.LEFT, 20, 14));
+            head.add(createLabel("AUDY", HEADING_FONT, TEXT_PRIMARY));
+            head.add(caption("ENCUENTRA TU SIGUIENTE CANCIÓN"));
+            head.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, BORDER));
+            page.add(head, BorderLayout.NORTH);
+        }
+        page.add(body, BorderLayout.CENTER);
+        JPanel foot = new JPanel(new BorderLayout());
+        foot.setBackground(Color.WHITE);
+        foot.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1,0,0,0,BORDER),
+                BorderFactory.createEmptyBorder(10,24,10,24)));
+        foot.add(caption("AUDY / Descubre tu próxima canción."), BorderLayout.WEST);
+        foot.add(caption("Hecho para escuchar algo nuevo."), BorderLayout.EAST);
+        page.add(foot, BorderLayout.SOUTH);
+        return page;
+    }
+
     /** Creates a styled button. */
     public static JButton createButton(String text, Color bg, Color fg) {
         JButton btn = new JButton(text);
+        btn.setUI(new javax.swing.plaf.basic.BasicButtonUI());
         btn.setFont(BUTTON_FONT);
         btn.setBackground(bg);
         btn.setForeground(fg);

@@ -38,7 +38,7 @@ public class RecommendationController {
      * Executed asynchronously via SwingWorker to keep the UI responsive (RNF-01).
      */
     public void generateRecommendations(Track referenceTrack) {
-        mainFrame.showLoading("Generating recommendations\u2026");
+        mainFrame.showLoading("12");
 
         new SwingWorker<List<Track>, Void>() {
             @Override protected List<Track> doInBackground() throws Exception {
@@ -58,7 +58,8 @@ public class RecommendationController {
 
     // RF-09: Show song detail.
     private void showDetail(Track track) {
-        mainFrame.showDetail(track);
+        mainFrame.showLoading("13");
+        mainFrame.getDetailPanel().prepare(track, () -> mainFrame.showDetail(track));
     }
 
     private void goBackToRecommendations() {
