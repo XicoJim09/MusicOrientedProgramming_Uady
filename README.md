@@ -19,4 +19,5 @@ The system allows users to start from a song they already know and discover simi
 
 The project documentation is available here:
 
-[View project documentation](docs/README.md)
+[View project documentation](../tercera-entrega-final/README.md)
+
