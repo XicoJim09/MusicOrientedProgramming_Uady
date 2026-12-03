@@ -32,7 +32,7 @@ java -cp out com.audy.test.RequirementsVerification
 
 If you wish to use the modular Spotify client:
 1. Copy `config.properties.example` to `config.properties`.
-2. Enter your `spotify.client.id` and `spotify.client.secret`.
+2. Enter your `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`.
 Or set the environment variables:
 - `SPOTIFY_CLIENT_ID`
 - `SPOTIFY_CLIENT_SECRET`
