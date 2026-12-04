@@ -58,7 +58,7 @@ This document provides the structured script and slide-by-slide timeline for the
 ## 3. Live Demonstration Script (3 Minutes)
 
 1. **Step 1: Application Launch**
-   - Execute: `java -cp out com.audy.Main`
+   - Execute: `java -cp "out;src/main/resources" com.audy.Main`
    - Point out the clean Swing interface, custom typography, and the search bar.
 2. **Step 2: Predictive Autocomplete**
    - Type `"nirv"`. Highlight that after 350 ms, the non-blocking dropdown appears smoothly with *Smells Like Teen Spirit*, *Come As You Are*, etc., displaying diverse popularity scores (98, 95).
@@ -77,7 +77,7 @@ This document provides the structured script and slide-by-slide timeline for the
 
 ## 4. Verification & Testing (1 Minute)
 
-- Execute: `java -cp out com.audy.test.RequirementsVerification`
+- Execute: `java -cp "out;src/main/resources" com.audy.test.RequirementsVerification`
 - Point out the test summary:
   ```text
   ======================================================

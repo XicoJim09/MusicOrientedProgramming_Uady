@@ -29,8 +29,8 @@ $sources = Get-ChildItem -Path "src/main/java" -Recurse -Filter "*.java" | ForEa
 javac -d out -sourcepath src/main/java $sources
 
 # Launch AUDY application
-java -cp out com.audy.Main
+java -cp "out;src/main/resources" com.audy.Main
 
 # Execute automated test suite (37 tests)
-java -cp out com.audy.test.RequirementsVerification
+java -cp "out;src/main/resources" com.audy.test.RequirementsVerification
 ```
