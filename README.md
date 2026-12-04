@@ -105,12 +105,14 @@ The comprehensive technical documentation is organized inside the [`docs/final-d
 | **F1** | [Final Requirements](docs/final-delivery/F1-final-requirements.md) | Consolidated 11 RF and 5 RNF, acceptance criteria, and latency bounds |
 | **F2** | [API Connections & Justification](docs/final-delivery/F2-api-connections.md) | Multi-API integration (Deezer, Spotify, MusicBrainz) & technical justification |
 | **F3** | [Recommendation Engine](docs/final-delivery/F3-recommendation-engine.md) | 100% dynamic collaborative graph, peer sampling, adaptive popularity (RF-07) |
+| **F4** | [GUI Implementation & Visuals](src/main/java/com/audy/views/) | Java Swing interface from mockups (home, predict, matches, recommendations, detail, and loading/error states) |
 | **F5** | [MVC Architecture](docs/final-delivery/F5-mvc-architecture.md) | Layer responsibilities, user journey flows, and persistence / BD* clarification |
 | **F6** | [UML & Design Evolution](docs/final-delivery/F6-uml-and-design-evolution.md) | Final UML class diagram, 3-sprint evolution, and architectural justification |
 | **F7** | [Updated Use Cases](docs/final-delivery/F7-use-cases.md) | Use case specifications CU-01 to CU-03 with main and alternative flows |
 | **F8** | [Requirements Verification](docs/final-delivery/F8-requirements-verification.md) | Full traceability matrix and 37 automated test results (37/37 PASS) |
 | **F9** | [Sprint 3 Log](docs/final-delivery/F9-sprint3-log.md) | Planning, challenges encountered (Spotify limits, Swing grabs), and decisions |
 | **F10** | [Individual Contribution](docs/final-delivery/F10-individual-contribution.md) | Mathematical formula and weighted contribution percentages (100% total) |
+| **F11** | [Delivery Repository & README](README.md) | Organized repository, per-delivery branches, environment requirements, setup, execution guide, and document index |
 | **F12** | [Final Presentation & Demo Guide](docs/final-delivery/F12-presentation-script.md) | 10-minute technical English script, live demo walkthrough, and course feedback |
 
 ## Technical Highlights
