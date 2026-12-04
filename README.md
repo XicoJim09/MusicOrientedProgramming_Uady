@@ -95,7 +95,7 @@ MusicOrientedProgramming_Uady/
 | **Antochiw Flores Andrés** (Leader) | Designer |
 | **Thibault Raphael Didier Alexandre** | Designer |
 | **Couoh Mis Guillermo Moises** | Designer |
-| **Medina Uitz Eleazar** | Designer |
+| ~~**Medina Uitz Eleazar**~~ | ~~Designer~~ *(Inactive / Withdrawn)* |
 
 ## Project Documentation (Third Delivery F1–F12)
 

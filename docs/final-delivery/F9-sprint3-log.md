@@ -7,13 +7,13 @@ This log records the planning, weekly engineering activities, team agreements, t
 ## 1. Sprint 3 General Information
 
 - **Sprint Duration**: 4 weeks.
-- **Team Roster (6 Members)**:
+- **Team Roster (5 Active Members)**:
   1. **Gil Juárez Joshua Nabil** — *Product Owner*
   2. **Jiménez Hernández Xicoténcatl** — *Scrum Master*
   3. **Antochiw Flores Andrés** — *Technical Leader & Designer*
   4. **Thibault Raphael Didier Alexandre** — *Software Architect & Lead Developer*
   5. **Couoh Mis Guillermo Moises** — *Developer & Quality Assurance*
-  6. **Medina Uitz Eleazar** — *Designer & Documentation Lead*
+  6. ~~**Medina Uitz Eleazar** — *Designer & Documentation Lead*~~ *(Withdrawn)*
 
 ---
 

@@ -22,7 +22,7 @@ This document provides the structured script and slide-by-slide timeline for the
 
 ### Slide 1: Title & Team
 - **Spoken Text**:
-  > *"Good morning, Professor and classmates. Today we are proud to present the final release of **AUDY**, a musical recommendation and discovery system developed in pure Java for the Object-Oriented Programming course at UADY. Our team consists of Joshua Gil, Xicoténcatl Jiménez, Andrés Antochiw, Alexandre Thibault, Guillermo Couoh, and Eleazar Medina."*
+  > *"Good morning, Professor and classmates. Today we are proud to present the final release of **AUDY**, a musical recommendation and discovery system developed in pure Java for the Object-Oriented Programming course at UADY. Our team consists of Joshua Gil, Xicoténcatl Jiménez, Andrés Antochiw, Alexandre Thibault, and Guillermo Couoh."*
 
 ### Slide 2: Problem Vision & Core Objective
 - **Key Concepts**: Overcoming generic, obsolete, or purely commercial algorithmic bubbles.
