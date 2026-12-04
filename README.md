@@ -22,7 +22,7 @@ $sources = Get-ChildItem -Path "src/main/java" -Recurse -Filter "*.java" | ForEa
 javac -d out -sourcepath src/main/java $sources
 
 # Run the application
-java -cp out com.audy.Main
+java -cp "out;src/main/resources" com.audy.Main
 
 # Run requirements verification test suite (37 tests)
 java -cp out com.audy.test.RequirementsVerification
@@ -79,6 +79,7 @@ MusicOrientedProgramming_Uady/
 │   ├── README.md                          # Detailed documentation index
 │   ├── casos-de-uso/                      # Use case diagrams
 │   ├── diseno/                            # Interaction flow, mockups, sketches
+│   ├── final-delivery/                    # Third delivery documentation (F1–F12)
 │   └── requirements/                      # RF & RNF documents
 ├── Makefile                               # Build automation
 ├── config.properties.example              # API credentials template
