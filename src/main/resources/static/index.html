@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUDY — Music Discovery System</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-sec: #f5f5f5;
+            --ink: #1e1e1e;
+            --muted: #787878;
+            --border: #dcdcdc;
+            --hover: #f7f7f7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Footer (UIHelper.frame) */
+        .app-header {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            padding: 14px 28px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .app-header .brand {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+        .app-header .motto {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.4px;
+        }
+        .app-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 28px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--muted);
+            background: var(--bg);
+        }
+
+        /* cambiador de pantallas (CardLayout) */
+        .screen { display: none; flex: 1; flex-direction: column; }
+        .screen.active { display: flex; }
+
+        /* botones y entradas */
+        .btn-dark {
+            background: var(--ink);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+        .btn-dark:hover { opacity: 0.85; }
+        .btn-dark:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: none;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 6px 0;
+        }
+        .btn-ghost:hover { color: var(--ink); }
+        .input-box {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            font-size: 14px;
+            color: var(--ink);
+            background: var(--bg);
+            outline: none;
+        }
+        .input-box:focus { border-color: var(--ink); }
+
+        /* HOME */
+        .home-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+        }
+        .home-layout {
+            display: flex;
+            align-items: flex-end;
+            gap: 14px;
+        }
+        .home-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .home-motto {
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        #homeCanvas {
+            width: 450px;
+            max-width: 90vw;
+            height: 158px;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .home-search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+        }
+        .home-search-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+        .home-search-row input { flex: 1; height: 40px; }
+        .home-search-row button { width: 110px; height: 40px; padding: 0; }
+        .home-hint {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 10px;
+            text-align: center;
+        }
+        .mascota {
+            width: 56px;
+            height: 63px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+
+        /* menu desplegable predictivo */
+        .predict-popup {
+            position: absolute;
+            top: 43px;
+            left: 0;
+            width: calc(100% - 118px);
+            background: #fff;
+            border: 1px solid var(--border);
+            z-index: 30;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .predict-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+        .predict-row:last-child { border-bottom: none; }
+        .predict-row:hover { background: var(--hover); }
+        .predict-row img { width: 34px; height: 34px; object-fit: cover; background: var(--bg-sec); }
+        .predict-info { flex: 1; min-width: 0; }
+        .predict-title { font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .predict-artist { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* matches */
+        .page-body {
+            flex: 1;
+            padding: 18px 40px 28px;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .nav-bar { margin-bottom: 20px; display: flex; gap: 16px; align-items: center; }
+        .matches-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            flex: 1;
+            align-items: start;
+        }
+        .matches-left { padding-top: 24px; }
+        .matches-left h1 { font-size: 32px; line-height: 1.2; margin-bottom: 14px; }
+        .matches-left p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+        .matches-left input { width: 100%; height: 42px; }
+
+        .list-heading {
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 16px;
+            margin-bottom: 4px;
+        }
+        .list-heading h2 { font-size: 24px; margin-bottom: 6px; }
+        .list-heading p { font-size: 12px; color: var(--muted); }
+        .track-list { max-height: 60vh; overflow-y: auto; }
+
+        .track-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+        .track-row:hover { background: var(--hover); }
+        .track-row img { width: 48px; height: 48px; object-fit: cover; background: var(--bg-sec); flex-shrink: 0; }
+        .track-row-info { flex: 1; min-width: 0; }
+        .track-row-title { font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+        .track-row-artist { font-size: 12px; color: var(--muted); }
+        .track-row-arrow { font-size: 18px; color: var(--ink); padding-left: 8px; }
+
+        /* recomendaciones */
+        .recs-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+        .ref-card img { width: 210px; height: 210px; object-fit: cover; background: var(--bg-sec); margin-bottom: 12px; }
+        .ref-caption { font-size: 11px; color: var(--muted); letter-spacing: 0.4px; margin-bottom: 4px; }
+        .ref-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .ref-artist { font-size: 13px; color: var(--muted); }
+
+        /* detalles */
+        .detail-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 44px;
+            padding: 20px 0;
+            flex-wrap: wrap;
+        }
+        .detail-cover { width: 220px; height: 220px; object-fit: cover; background: var(--bg-sec); }
+        .detail-info { max-width: 440px; }
+        .detail-info .ref-caption { margin-bottom: 10px; }
+        .detail-info h2 { font-size: 24px; margin-bottom: 8px; }
+        .detail-info .artist { font-size: 18px; color: var(--muted); font-weight: 700; margin-bottom: 16px; }
+        .detail-info .meta { font-size: 14px; margin-bottom: 6px; }
+        .detail-info .submeta { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+        .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .detail-audio { margin-top: 16px; width: 100%; display: none; }
+
+        /* cargando y error */
+        .center-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .error-img { width: 128px; height: 100px; object-fit: contain; }
+        .empty-state { padding: 36px 0; }
+        .empty-state h3 { font-size: 20px; font-weight: 400; margin-bottom: 12px; }
+        .empty-state p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+
+        @media (max-width: 760px) {
+            .matches-grid, .recs-grid { grid-template-columns: 1fr; }
+            .home-layout { flex-direction: column; align-items: center; }
+            .predict-popup { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Branded Header (oculto en HOME) -->
+    <header id="appHeader" class="app-header" style="display:none;">
+        <span class="brand" onclick="showScreen('HOME')">AUDY</span>
+        <span class="motto">ENCUENTRA TU SIGUIENTE CANCIÓN</span>
+    </header>
+
+    <!-- 1. pantalla principal o HOME -->
+    <main id="screen-HOME" class="screen active">
+        <div class="home-stage">
+            <div class="home-layout">
+                <div class="home-center">
+                    <div class="home-motto">ENCUENTRA TU SIGUIENTE CANCIÓN</div>
+                    <canvas id="homeCanvas" width="450" height="158"></canvas>
+                    <div class="home-search-wrapper">
+                        <div class="home-search-row">
+                            <input type="text" id="homeSearchInput" class="input-box" placeholder="Busca una canción…" autocomplete="off">
+                            <button id="homeSearchBtn" class="btn-dark">Buscar</button>
+                        </div>
+                        <div id="predictPopup" class="predict-popup"></div>
+                    </div>
+                    <div class="home-hint">Escribe algo, una canción y descubre qué escuchar después.</div>
+                </div>
+                <img src="/audy/mascota.png" alt="Mascota AUDY" class="mascota" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </main>
+
+    <!-- 2. pantalla de coincidencias -->
+    <main id="screen-MATCHES" class="screen">
+        <div class="page-body">
+            <div class="nav-bar">
+                <button class="btn-ghost" onclick="showScreen('HOME')">← Inicio</button>
+            </div>
+            <div class="matches-grid">
+                <div class="matches-left">
+                    <h1>Todo empieza<br>con una canción.</h1>
+                    <p>Encuentra la que tienes en mente.</p>
+                    <input type="text" id="matchesSearchInput" class="input-box" placeholder="Buscar canción…">
+                </div>
+                <div>
+                    <div class="list-heading">
+                        <h2>Coincidencias</h2>
+                        <p id="matchesSubtitle"></p>
+                    </div>
+                    <div id="matchesList" class="track-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3. pantalla de recomendaciones -->
+    <main id="screen-RECOMMENDATIONS" class="screen">
+        <div class="page-body">
+            <div class="nav-bar">
+                <button class="btn-ghost" onclick="showScreen('HOME')">← Inicio</button>
+            </div>
+            <div class="recs-grid">
+                <div id="refContainer" class="ref-card"></div>
+                <div>
+                    <div class="list-heading">
+                        <h2>Hechas para seguir escuchando.</h2>
+                        <p id="recsSubtitle"></p>
+                    </div>
+                    <div id="recsList" class="track-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 4. pantalla de detalles -->
+    <main id="screen-DETAIL" class="screen">
+        <div class="page-body">
+            <div class="nav-bar">
+                <button class="btn-ghost" onclick="showScreen('RECOMMENDATIONS')">← Volver a recomendaciones</button>
+                <button class="btn-dark" style="padding: 7px 16px; font-size: 13px;" onclick="showScreen('HOME')">Inicio</button>
+            </div>
+            <div class="detail-stage">
+                <img id="detailCover" class="detail-cover" src="" alt="">
+                <div class="detail-info">
+                    <div class="ref-caption">DESCUBRIMIENTO ENCONTRADO</div>
+                    <h2 id="detailTitle"></h2>
+                    <div id="detailArtist" class="artist"></div>
+                    <div id="detailPopularity" class="meta"></div>
+                    <div id="detailGenres" class="submeta"></div>
+                    <div class="detail-actions">
+                        <a id="detailPlayerBtn" class="btn-dark" style="text-decoration:none; display:inline-block;" target="_blank" rel="noopener">Escuchar en Deezer ↗</a>
+                        <button id="detailPreviewBtn" class="btn-dark">Vista previa ▶</button>
+                    </div>
+                    <audio id="detailAudio" class="detail-audio" controls></audio>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 5. pantalla de carga -->
+    <main id="screen-LOADING" class="screen">
+        <div class="center-stage">
+            <canvas id="loadingCanvas" width="210" height="210"></canvas>
+            <p style="font-size: 12px; color: var(--muted);">Un momento. Estamos preparando tu música.</p>
+        </div>
+    </main>
+
+    <!-- 6. pantalla de error -->
+    <main id="screen-ERROR" class="screen">
+        <div class="center-stage">
+            <img src="/audy/error.png" alt="Error" class="error-img" onerror="this.style.display='none'">
+            <h2 id="errorMessage" style="font-size: 20px;">Algo salió mal.</h2>
+            <div style="display:flex; gap:14px; margin-top:8px;">
+                <button id="retryBtn" class="btn-dark">Reintentar</button>
+                <button class="btn-dark" onclick="showScreen('HOME')">Volver al inicio</button>
+            </div>
+        </div>
+    </main>
+
+    <!--- footer --->
+    <footer class="app-footer">
+        <span>AUDY / Descubre tu próxima canción.</span>
+        <span>Hecho para escuchar algo nuevo.</span>
+    </footer>
+
+    <script>
+        // NAVEGACION
+        let currentScreen = 'HOME';
+        let lastRetryAction = null;
+        let loadingRingText = 'BUSCANDO CANCIONES';
+
+        function showScreen(name) {
+            currentScreen = name;
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            document.getElementById('screen-' + name).classList.add('active');
+            document.getElementById('appHeader').style.display = (name === 'HOME') ? 'none' : 'flex';
+
+            // Detener audio si salimos de DETAIL
+            if (name !== 'DETAIL') {
+                const audio = document.getElementById('detailAudio');
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        }
+
+        function showLoading(type) {
+            loadingRingText = type === '11' ? 'BUSCANDO CANCIONES'
+                            : type === '12' ? 'BUSCANDO RECOMENDACIONES'
+                            : 'CARGANDO CANCIÓN';
+            showScreen('LOADING');
+        }
+
+        function showError(msg, retryFn) {
+            lastRetryAction = retryFn;
+            document.getElementById('errorMessage').title = msg || '';
+            showScreen('ERROR');
+        }
+
+        document.getElementById('retryBtn').onclick = () => {
+            if (lastRetryAction) lastRetryAction();
+        };
+
+        // Llamando a las API
+        const homeInput = document.getElementById('homeSearchInput');
+        const predictPopup = document.getElementById('predictPopup');
+        let debounceTimer = null;
+
+        homeInput.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            const q = homeInput.value.trim();
+            if (q.length < 2) { predictPopup.style.display = 'none'; return; }
+            debounceTimer = setTimeout(() => fetchPredictions(q), 350);
+        });
+
+        homeInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { predictPopup.style.display = 'none'; runSearch(homeInput.value.trim()); }
+            if (e.key === 'Escape') { predictPopup.style.display = 'none'; }
+        });
+        document.getElementById('homeSearchBtn').onclick = () => {
+            predictPopup.style.display = 'none';
+            runSearch(homeInput.value.trim());
+        };
+        document.getElementById('matchesSearchInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') runSearch(e.target.value.trim());
+        });
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.home-search-wrapper')) predictPopup.style.display = 'none';
+        });
+
+        async function fetchPredictions(query) {
+            try {
+                const res = await fetch(`/api/predict?q=${encodeURIComponent(query)}`);
+                if (!res.ok) return;
+                const tracks = await res.json();
+                renderPredictions(tracks);
+            } catch (e) { console.error(e); }
+        }
+
+        function renderPredictions(tracks) {
+            predictPopup.innerHTML = '';
+            if (!tracks || tracks.length === 0) {
+                predictPopup.innerHTML = `<div class="predict-row" style="cursor:default;"><span class="predict-artist">No encontramos sugerencias.</span></div>`;
+            } else {
+                tracks.forEach(track => {
+                    const row = document.createElement('div');
+                    row.className = 'predict-row';
+                    row.innerHTML = `
+                        <img src="${track.coverImage || ''}" alt="">
+                        <div class="predict-info">
+                            <div class="predict-title">${escapeHtml(track.title)}</div>
+                            <div class="predict-artist">${escapeHtml(track.artist?.name || '')}</div>
+                        </div>
+                        <span style="color:var(--muted); font-size:13px;">↗</span>
+                    `;
+                    row.onclick = () => {
+                        predictPopup.style.display = 'none';
+                        homeInput.value = track.title;
+                        loadRecommendations(track);
+                    };
+                    predictPopup.appendChild(row);
+                });
+            }
+            predictPopup.style.display = 'block';
+        }
+
+        async function runSearch(query) {
+            if (!query) return;
+            showLoading('11');
+            try {
+                const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                const tracks = await res.json();
+                if (!res.ok) throw new Error(tracks.error || 'Error en búsqueda');
+                renderMatches(tracks, query);
+                showScreen('MATCHES');
+            } catch (err) {
+                showError(err.message, () => runSearch(query));
+            }
+        }
+
+        function renderMatches(tracks, query) {
+            document.getElementById('matchesSubtitle').textContent = `Resultados para “${query}”`;
+            document.getElementById('matchesSearchInput').value = query;
+            const list = document.getElementById('matchesList');
+            list.innerHTML = '';
+
+            if (!tracks || tracks.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No encontramos canciones.</h3>
+                        <p>Prueba con otra canción.</p>
+                        <button class="btn-dark" onclick="showScreen('HOME')">Volver al inicio</button>
+                    </div>`;
+                return;
+            }
+            tracks.forEach(t => list.appendChild(buildTrackRow(t, () => loadRecommendations(t))));
+        }
+
+        async function loadRecommendations(referenceTrack) {
+            showLoading('12');
+            try {
+                const res = await fetch('/api/recommendations', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(referenceTrack)
+                });
+                const recs = await res.json();
+                if (!res.ok) throw new Error(recs.error || 'Error al recomendar');
+                renderRecommendations(referenceTrack, recs);
+                showScreen('RECOMMENDATIONS');
+            } catch (err) {
+                showError(err.message, () => loadRecommendations(referenceTrack));
+            }
+        }
+
+        function renderRecommendations(reference, recs) {
+            document.getElementById('recsSubtitle').textContent = `A partir de ${reference.title}`;
+            document.getElementById('refContainer').innerHTML = `
+                <img src="${reference.coverImage || ''}" alt="">
+                <div class="ref-caption">TU CANCIÓN DE PARTIDA</div>
+                <div class="ref-title">${escapeHtml(reference.title)}</div>
+                <div class="ref-artist">${escapeHtml(reference.artist?.name || '')}</div>
+            `;
+            const list = document.getElementById('recsList');
+            list.innerHTML = '';
+
+            if (!recs || recs.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <p>Aún no hay recomendaciones.</p>
+                        <button class="btn-dark" onclick="showScreen('HOME')">Volver al inicio</button>
+                    </div>`;
+                return;
+            }
+            recs.forEach(t => list.appendChild(buildTrackRow(t, () => openDetail(t))));
+        }
+
+        function openDetail(track) {
+            document.getElementById('detailCover').src = track.coverImage || '';
+            document.getElementById('detailTitle').textContent = track.title || '';
+            document.getElementById('detailArtist').textContent = track.artist?.name || '';
+            document.getElementById('detailPopularity').textContent = `Popularidad: ${track.popularity ?? 0} / 100`;
+            document.getElementById('detailGenres').textContent = (track.genres && track.genres.length)
+                ? `Géneros: ${track.genres.join(', ')}`
+                : 'Fuente: Deezer';
+
+            const playerBtn = document.getElementById('detailPlayerBtn');
+            const url = track.playerUrl || '';
+            playerBtn.href = url || '#';
+            playerBtn.textContent = url.includes('deezer.com') ? 'Escuchar en Deezer ↗'
+                                  : url.includes('spotify.com') ? 'Escuchar en Spotify ↗'
+                                  : 'Escuchar ↗';
+            playerBtn.style.display = url ? 'inline-block' : 'none';
+
+            const previewBtn = document.getElementById('detailPreviewBtn');
+            const audio = document.getElementById('detailAudio');
+            audio.pause();
+            if (track.previewUrl) {
+                audio.src = track.previewUrl;
+                audio.style.display = 'none';
+                previewBtn.style.display = 'inline-block';
+                previewBtn.textContent = 'Vista previa ▶';
+                previewBtn.onclick = () => {
+                    audio.style.display = 'block';
+                    if (audio.paused) { audio.play(); previewBtn.textContent = 'Pausar ❚❚'; }
+                    else { audio.pause(); previewBtn.textContent = 'Vista previa ▶'; }
+                };
+            } else {
+                previewBtn.style.display = 'none';
+                audio.style.display = 'none';
+            }
+            showScreen('DETAIL');
+        }
+
+        function buildTrackRow(track, onClick) {
+            const row = document.createElement('div');
+            row.className = 'track-row';
+            row.innerHTML = `
+                <img src="${track.coverImage || ''}" alt="">
+                <div class="track-row-info">
+                    <div class="track-row-title">${escapeHtml(track.title)}</div>
+                    <div class="track-row-artist">${escapeHtml(track.artist?.name || '')}</div>
+                </div>
+                <span class="track-row-arrow">↗</span>
+            `;
+            row.onclick = onClick;
+            return row;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // ANIMATED ARTWORK (Canvas)
+        const CATEGORIES = ['tendencias', 'iconicos', 'visuales'];
+        const SLOT_CAT = [0, 1, 2, 0, 1, 2, 0];
+        const SLEEVES = [
+            [.10,.26,.88,-19], [.38,.16,.95,13], [.72,.24,.96,-10],
+            [.98,.42,.99,18], [.15,.93,.97,12], [.47,.78,1.04,-15], [.78,.92,.91,10]
+        ];
+        const decks = [[], [], []];
+        const cursors = [0, 0, 0];
+        let visible = new Array(7).fill(null);
+        let prevVisible = new Array(7).fill(null);
+        let slotIdx = 0;
+        let lastStep = -1;
+        const startTime = performance.now();
+
+        // cargar portadas 01.jpg..20.jpg de cada carpeta
+        CATEGORIES.forEach((cat, idx) => {
+            for (let n = 1; n <= 20; n++) {
+                const img = new Image();
+                const num = String(n).padStart(2, '0');
+                img.onload = () => {
+                    decks[idx].push(img);
+                    // rellenar espacios vacíos en cuanto lleguen las primeras imágenes
+                    for (let i = 0; i < 7; i++) {
+                        if (SLOT_CAT[i] === idx && !visible[i]) visible[i] = img;
+                    }
+                };
+                img.src = `/audy/${cat}/${num}.jpg`;
+            }
+        });
+
+        function replaceSlot(pos) {
+            const g = SLOT_CAT[pos];
+            const deck = decks[g];
+            if (deck.length > 0) {
+                visible[pos] = deck[cursors[g] % deck.length];
+                cursors[g] = (cursors[g] + 1) % deck.length;
+            }
+        }
+
+        function drawCollage(ctx, w, h, covers, isDisc) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            for (let i = 0; i < SLEEVES.length; i++) {
+                const img = covers[i];
+                if (!img) continue;
+                const [sx, sy, scale, deg] = SLEEVES[i];
+                const side = (isDisc ? h * 0.57 : h * 1.14) * scale;
+                ctx.save();
+                ctx.translate(w * sx, h * sy);
+                ctx.rotate(deg * Math.PI / 180);
+                ctx.drawImage(img, -side / 2, -side / 2, side, side);
+                ctx.restore();
+            }
+        }
+
+        function animate(now) {
+            const ms = now - startTime;
+            const step = Math.floor(ms / 2800);
+            if (step !== lastStep) {
+                lastStep = step;
+                prevVisible = visible.slice();
+                replaceSlot(slotIdx);
+                slotIdx = (slotIdx + 1) % 7;
+            }
+            const mix = Math.min(1, (ms % 2800) / 700);
+
+            if (currentScreen === 'HOME') {
+                const c = document.getElementById('homeCanvas');
+                const ctx = c.getContext('2d');
+                drawCollage(ctx, c.width, c.height, prevVisible, false);
+                ctx.save();
+                ctx.globalAlpha = mix;
+                drawCollage(ctx, c.width, c.height, visible, false);
+                ctx.restore();
+
+                ctx.fillStyle = 'rgba(0,0,0,0.33)';
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `bold ${Math.floor(c.height * 0.72)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('AUDY', c.width / 2, c.height / 2 + 4);
+            } else if (currentScreen === 'LOADING') {
+                const c = document.getElementById('loadingCanvas');
+                const ctx = c.getContext('2d');
+                const w = c.width, h = c.height;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+
+                // Texto circular
+                const words = (loadingRingText + '   ·   ').repeat(2);
+                ctx.font = '8px sans-serif';
+                ctx.fillStyle = '#404040';
+                ctx.textAlign = 'center';
+                const radius = Math.min(w, h) * 0.45;
+                for (let i = 0; i < words.length; i++) {
+                    ctx.save();
+                    ctx.translate(w / 2, h / 2);
+                    ctx.rotate(2 * Math.PI * i / words.length);
+                    ctx.fillText(words[i], 0, -radius);
+                    ctx.restore();
+                }
+
+                // disco giratorio con collage
+                const d = Math.floor(Math.min(w, h) * 0.69);
+                const x = (w - d) / 2, y = (h - d) / 2;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(w / 2, h / 2, d / 2, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.translate(w / 2, h / 2);
+                ctx.rotate(ms * Math.PI / 3000);
+                ctx.translate(-d / 2, -d / 2);
+                drawCollage(ctx, d, d, prevVisible, true);
+                ctx.globalAlpha = mix;
+                drawCollage(ctx, d, d, visible, true);
+                ctx.restore();
+
+                // centro blanco del disco
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(w / 2, h / 2, 7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+    </script>
+</body>
+</html>
