@@ -1,6 +1,6 @@
 # Bitácora General de Sprints y Seguimiento — AUDY
 
-Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo de la **Segunda Entrega** (diseño, requisitos y arquitectura) y la **Tercera Entrega Final** (implementación del núcleo, interfaz de escritorio, pruebas, versión web en Spring Boot y despliegue en Render).
+Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo de la **Primera entrega** (planeación, conceptualización y logística del equipo), **Segunda Entrega** (diseño, requisitos y arquitectura) y la **Tercera Entrega Final** (implementación del núcleo, interfaz de escritorio, pruebas, versión web en Spring Boot y despliegue en Render).
 
 ---
 
@@ -21,9 +21,9 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Lluvia de ideas y definición del problema de descubrimiento musical. | Todos (5 activos) | Completado | Notas de arranque |
-| Redactar la Introducción del proyecto (*Introduction*). | Joshua | Completado | Documento de Primera Entrega |
-| Definir el Objetivo Principal (*Primary Objective*). | Joshua | Completado | Documento de Primera Entrega |
+| Lluvia de ideas y definición del problema de descubrimiento musical. | Todos | Completado | Notas de arranque |
+| Redactar la Introducción del proyecto (*Introduction*). | Joshua | Completado | [Carpeta `docs/`](../) |
+| Definir el Objetivo Principal (*Primary Objective*). | Joshua | Completado | [Carpeta `docs/`](../) |
 | Investigar APIs musicales viables (Spotify Web API y Last.fm API). | Alexandre, Guillermo | Completado | Comparativa preliminar |
 
 * **Reuniones y Acuerdos:**
@@ -37,9 +37,9 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Redactar los Requisitos Funcionales preliminares (`RF-01` a `RF-08`). | Guillermo | Completado | Sección *Functional Requirements* |
-| Diseñar el diagrama de flujo preliminar del sistema (*Preliminary System Flow*). | Xicoténcatl | Completado | Diagrama de flujo (JPG) |
-| Validar coherencia entre los pasos del flujo y los RF-01 a RF-08. | Guillermo, Xicoténcatl | Completado | Revisión cruzada |
+| Redactar los Requisitos Funcionales preliminares (`RF-01` a `RF-08`). | Guillermo | Completado | [Carpeta `docs/`](../) |
+| Diseñar el diagrama de flujo preliminar del sistema (*Preliminary System Flow*). | Xicoténcatl | Completado | [Carpeta `docs/`](../) |
+| Validar coherencia entre los pasos del flujo y los RF-01 a RF-08. | Guillermo, Joshua | Completado | Revisión cruzada |
 
 * **Reuniones y Acuerdos:**
   * Sincronización de diseño (jueves): Se validó el flujo completo desde el ingreso de la canción en el buscador, la consulta a la API de Spotify, la extracción en paralelo de artista y géneros/subgéneros, hasta el filtro inteligente y la entrega de recomendaciones.
@@ -51,13 +51,15 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Definir abstracción preliminar de clases (`Track`, `Artist`, `SpotifyAPIClient`, `DiscoveryEngine`). | Alexandre | Completado | Sección *Preliminary Abstraction of Possible Classes* |
-| Grabar y editar la video-presentación (*AUDY Video-Presentation — First Sequence*). | Andrés | Completado | Enlace al video en GitHub |
-| Integración del documento de Primera Entrega y subida al repositorio. | Todos (5 activos) | Completado | Repositorio GitHub |
+| Definir abstracción preliminar de clases (`Track`, `Artist`, `SpotifyAPIClient`, `DiscoveryEngine`). | Alexandre | Completado | [Carpeta `docs/`](../) |
+| Grabar y editar la video-presentación (*AUDY Video-Presentation — First Sequence*). | Andrés | Completado | [Video en `docs/`](../) |
+| Integración del documento de Primera Entrega y subida al repositorio. | Todos (5 activos) | Completado | [README principal (`main`)](../../../main/README.md) |
 
 * **Reuniones y Acuerdos:**
   * Cierre de primera entrega (viernes): Se acordó separar la lógica de descubrimiento (`DiscoveryEngine`) de la comunicación con la API externa (`SpotifyAPIClient`) para facilitar cambios futuros de proveedor.
 * **Problemas Encontrados:** El diseño aún no contemplaba requisitos no funcionales (RNF), manejo de excepciones ni interfaz gráfica detallada; se agendó su refinamiento para la Segunda Entrega.
+
+---
 
 # Parte 2: Segunda Entrega — Diseño, Requisitos y Arquitectura
 
@@ -76,10 +78,10 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Refinar RF y agregar RNF. | Guillermo | Completado | Enlace al PDF de RF y RNF |
+| Refinar RF y agregar RNF. | Guillermo | Completado | [Documentación (`docs/`)](../) |
 | Diseñar flujo en Figma (búsqueda predictiva, errores). | Joshua | Completado | Enlace a Figma |
-| Redactar historias de usuario basadas en RF-01 al RF-11. | Eleazar | Completado | Enlace al doc de Historias |
-| Crear el formato de bitácora. | Xicoténcatl | Completado | Enlace al Tablero GitHub |
+| Redactar historias de usuario basadas en RF-01 al RF-11. | Eleazar | Completado | [Casos de uso e historias](../casos-de-uso/README.md) |
+| Crear el formato de bitácora. | Xicoténcatl | Completado | [Bitácora de Sprint](./Complete_sprint_logbook.md) |
 
 * **Reuniones y Acuerdos:**
   * Reunión de inicio (martes): Se acordó fusionar antiguos RF-4/RF-5 en el nuevo RF-06.
@@ -92,10 +94,10 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Definir clientes de API y manejo de excepciones. | Alexandre, Andrés | Completado | Enlace a rama de código |
-| Crear diagrama de clases UML (Mermaid). | Alexandre | Completado | Enlace al archivo MD del UML |
+| Definir clientes de API y manejo de excepciones. | Alexandre, Andrés | Completado | [Código fuente (`com/audy`)](../../src/main/java/com/audy) |
+| Crear diagrama de clases UML (Mermaid). | Alexandre | Completado | [Documentación (`docs/`)](../) |
 | Finalizar mockups de la vista de resultados. | Joshua | Completado | Enlace a Figma |
-| Organizar rama de segunda entrega y el índice MD. | Xicoténcatl | Completado | Enlace al repositorio |
+| Organizar rama de segunda entrega y el índice MD. | Xicoténcatl | Completado | [Índice de documentación](../../README.md) |
 
 * **Reuniones y Acuerdos:**
   * Reunión de sincronización (jueves): Se acordó la estructura de `APIClientException` para manejar errores (RF-11).
@@ -107,9 +109,9 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Crear tabla de trazabilidad RF/RNF vs Clases. | Xicoténcatl | Completado | Enlace al archivo cobertura.md |
-| Corregir el UML agregando clases de Vista y Controlador. | Alexandre, Andrés | Completado | Enlace a commit/rama |
-| Compilar evidencias y verificar enlaces del repositorio. | Joshua, Guillermo | Completado | Enlace al Readme |
+| Crear tabla de trazabilidad RF/RNF vs Clases. | Xicoténcatl | Completado | [Documentación (`docs/`)](../) |
+| Corregir el UML agregando clases de Vista y Controlador. | Alexandre, Andrés | Completado | [Documentación (`docs/`)](../) |
+| Compilar evidencias y verificar enlaces del repositorio. | Joshua, Guillermo | Completado | [README.md](../../README.md) |
 
 * **Reuniones y Acuerdos:**
   * Revisión cruzada (viernes): Se detectó que los requisitos de UI (RF-01, RF-08, RF-10) no tenían clases en el UML, por lo que se devolvió para corrección.
@@ -121,10 +123,10 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Acordar método de métrica y asignar porcentajes. | Todos | Completado | Enlace a matriz de evaluación |
-| Redactar guion de la presentación resumiendo cambios. | Andrés, Eleazar | Completado | Enlace a diapositivas/guion |
+| Acordar método de métrica y asignar porcentajes. | Todos | Completado | Matriz de evaluación |
+| Redactar guion de la presentación resumiendo cambios. | Andrés, Eleazar | Completado | Guion / Diapositivas |
 | Ensayo general cronometrado. | Andrés, Eleazar | Completado | N/A |
-| Revisión final del índice Markdown y entrega. | Guillermo, Joshua, Xicoténcatl, Eleazar | Completado | Enlace al Release de GitHub |
+| Revisión final del índice Markdown y entrega. | Guillermo, Joshua, Xicoténcatl | Completado | [README.md (`main`)](../../../main/README.md) |
 
 * **Reuniones y Acuerdos:**
   * Planificación de cierre (viernes): Se dividieron los temas de la presentación (Requisitos, Arquitectura, Limitaciones).
@@ -134,7 +136,7 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 # Parte 3: Tercera Entrega (Final) — Implementación, Pruebas y Despliegue Web
 
-**Duración del Sprint:** 5 Semanas (02 de noviembre al 06 de diciembre)  
+**Duración del Sprint:** 5 Semanas (02 de noviembre al 07 de diciembre)  
 **Equipo de Trabajo (4 integrantes activos):**
 1. Couoh Mis Guillermo Moises *(Developer & QA)*
 2. Gil Juárez Joshua Nabil *(Product Owner)*
@@ -147,10 +149,10 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Reasignar tareas y actualizar el tablero de seguimiento. | Xicoténcatl, Joshua | Completado | Tablero de GitHub / Plan de cierre |
-| Implementar `JsonParser` recursivo sin librerías externas. | Alexandre | Completado | `src/main/java/com/audy/...` |
-| Integrar clientes de API (Deezer, Spotify, MusicBrainz) y manejo de excepciones (RF-11). | Alexandre, Guillermo | Completado | Rama de desarrollo |
-| Verificar cobertura de requisitos RF-01 a RF-11 en el código base. | Joshua | Completado | Checklist de requisitos |
+| Reasignar tareas y actualizar el tablero de seguimiento. | Xicoténcatl, Joshua | Completado | [Bitácora de Sprint](./Complete_sprint_logbook.md) |
+| Implementar `JsonParser` recursivo sin librerías externas. | Alexandre | Completado | [`src/main/java/com/audy`](../../src/main/java/com/audy) |
+| Integrar clientes de API (Deezer, Spotify, MusicBrainz) y manejo de excepciones (RF-11). | Alexandre, Guillermo | Completado | [`src/main/java/com/audy`](../../src/main/java/com/audy) |
+| Verificar cobertura de requisitos RF-01 a RF-11 en el código base. | Joshua | Completado | [Documentación final](../../README.md) |
 
 * **Reuniones y Acuerdos:**
   * Reunión de reorganización (lunes): Se redistribuyeron las responsabilidades entre los 4 integrantes activos.
@@ -163,9 +165,9 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Construir la interfaz principal en Java Swing (`Main.java`). | Alexandre | Completado | Código de UI Swing |
-| Implementar ventana flotante de autocompletado con *debounce* (RF-02, RNF-04). | Alexandre, Guillermo | Completado | Módulo de búsqueda predictiva |
-| Diseñar e integrar assets visuales, enlaces externos y vista previa de audio (30s). | Joshua, Xicoténcatl | Completado | Recursos gráficos / UI |
+| Construir la interfaz principal en Java Swing (`Main.java`). | Alexandre | Completado | [`Main.java`](../../src/main/java/com/audy/Main.java) |
+| Implementar ventana flotante de autocompletado con *debounce* (RF-02, RNF-04). | Alexandre, Guillermo | Completado | [`src/main/java/com/audy`](../../src/main/java/com/audy) |
+| Diseñar e integrar assets visuales, enlaces externos y vista previa de audio (30s). | Joshua, Xicoténcatl | Completado | [`src/main/java/com/audy`](../../src/main/java/com/audy) |
 | Validar flujo de usuario y manejo de errores en pantalla. | Joshua | Completado | Reporte de revisión de UI |
 
 * **Reuniones y Acuerdos:**
@@ -178,10 +180,10 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Implementar mapeo y filtrado adaptativo de popularidad (0–100) (RF-07). | Alexandre | Completado | `DiscoveryEngine.java` |
-| Desarrollar suite de 37 pruebas automatizadas (parsing JSON, deduplicación, debounce, recuperación de errores). | Guillermo, Alexandre | Completado | Suite de pruebas (F8) |
-| Actualizar documentación de casos de uso (`F7-use-cases.md`). | Xicoténcatl, Joshua | Completado | `docs/final-delivery/F7-use-cases.md` |
-| Ejecutar pruebas de regresión y documentar resultados. | Guillermo | Completado | Log de pruebas aprobadas |
+| Implementar mapeo y filtrado adaptativo de popularidad (0–100) (RF-07). | Alexandre | Completado | [`src/main/java/com/audy`](../../src/main/java/com/audy) |
+| Desarrollar suite de 37 pruebas automatizadas (parsing JSON, deduplicación, debounce, recuperación de errores). | Guillermo, Alexandre | Completado | [Documentación de pruebas (`README.md`)](../../README.md) |
+| Actualizar documentación de casos de uso (`F7-use-cases.md`). | Xicoténcatl, Joshua | Completado | [`F7-use-cases.md`](./F7-use-cases.md) |
+| Ejecutar pruebas de regresión y documentar resultados. | Guillermo | Completado | [Documentación final](../../README.md) |
 
 * **Reuniones y Acuerdos:**
   * Sesión de QA (viernes): Se revisaron los 37 casos de prueba automatizados y se dio luz verde a la estabilidad del motor `DiscoveryEngine`.
@@ -193,10 +195,10 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
-| Configurar proyecto Maven (`pom.xml`) y capa REST en Spring Boot (`AudyWebApplication.java`). | Xicoténcatl, Alexandre | Completado | Rama `web-springboot` |
-| Implementar endpoints REST (`/api/health`, `/api/predict`, `/api/search`, `/api/recommendations`). | Alexandre, Xicoténcatl | Completado | Controlador REST |
-| Adaptar la interfaz visual a web (HTML5 Canvas / `index.html`) usando los assets de escritorio. | Xicoténcatl, Joshua | Completado | `src/main/resources/static/index.html` |
-| Crear `Dockerfile` y probar ejecución en contenedor local. | Xicoténcatl | Completado | `Dockerfile` |
+| Configurar proyecto Maven (`pom.xml`) y capa REST en Spring Boot (`AudyWebApplication.java`). | Xicoténcatl, Alexandre | Completado | [`pom.xml`](../../../web-springboot/pom.xml) / [Rama `web-springboot`](../../../../tree/web-springboot) |
+| Implementar endpoints REST (`/api/health`, `/api/predict`, `/api/search`, `/api/recommendations`). | Alexandre, Xicoténcatl | Completado | [Código Web (`web-springboot`)](../../../web-springboot/src/main/java/com/audy) |
+| Adaptar la interfaz visual a web (HTML5 Canvas / `index.html`) usando los assets de escritorio. | Xicoténcatl, Joshua | Completado | [`index.html`](../../../web-springboot/src/main/resources/static/index.html) |
+| Crear `Dockerfile` y probar ejecución en contenedor local. | Xicoténcatl | Completado | [`Dockerfile`](../../../web-springboot/Dockerfile) |
 
 * **Reuniones y Acuerdos:**
   * Sincronización técnica (miércoles): Se acordó mantener el núcleo `DiscoveryEngine` intacto y libre de dependencias, encapsulándolo dentro del servicio de Spring Boot para no afectar la versión de escritorio.
@@ -209,11 +211,10 @@ Este documento recopila el seguimiento completo del proyecto **AUDY** a lo largo
 | Actividad | Responsable(s) | Estado | Resultados / Enlaces |
 | :--- | :--- | :--- | :--- |
 | Configurar despliegue en Render mediante Docker y variable `PORT`. | Xicoténcatl | Completado | [AUDY Web en vivo](https://audy-web.onrender.com) |
-| Consolidar documentación final en la rama `tercera-entrega-final`. | Xicoténcatl, Guillermo | Completado | Rama `tercera-entrega-final` |
-| Actualizar `README.md` en `main` y `web-springboot` (arquitectura dual, endpoints, insignias y equipo). | Xicoténcatl, Guillermo | Completado | `README.md` (`main` y `web-springboot`) |
-| Verificación final de enlaces, demo en vivo y preparación de cierre. | Todos | Completado | Repositorio GitHub |
+| Consolidar documentación final en la rama `tercera-entrega-final`. | Xicoténcatl, Guillermo, Joshua | Completado | [README (`tercera-entrega-final`)](../../README.md) |
+| Actualizar `README.md` en `main` y `web-springboot` (arquitectura dual, endpoints, insignias y equipo). | Xicoténcatl, Guillermo | Completado | [`main`](../../../main/README.md) y [`web-springboot`](../../../web-springboot/README.md) |
+| Verificación final de enlaces, demo en vivo y preparación de cierre. | Todos | Completado | [Repositorio GitHub (`main`)](../../../main/README.md) |
 
 * **Reuniones y Acuerdos:**
   * Cierre de proyecto (sábado): Se validó el funcionamiento de la demo en vivo en Render, la compilación local de escritorio y la consistencia de todos los documentos en GitHub.
 * **Problemas Encontrados:** Sincronización de cambios entre las ramas `main`, `tercera-entrega-final` y `web-springboot`. Se resolvió organizando los commits por rama y verificando el estado limpio antes de hacer `push`.
-
