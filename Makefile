@@ -1,7 +1,11 @@
 JAVAC = javac
 JAVA = java
 SRC_DIR = src/main/java
+<<<<<<< HEAD
 RESOURCES_DIR = src/main/resources
+=======
+RES_DIR = src/main/resources
+>>>>>>> 96d38d46249cd4927bad376d4d1eaf87b312db4c
 OUT_DIR = out
 MAIN_CLASS = com.audy.Main
 
@@ -18,11 +22,11 @@ compile:
 
 run: compile
 	@echo "Launching the application..."
-	$(JAVA) -cp $(OUT_DIR) $(MAIN_CLASS)
+	$(JAVA) -cp $(OUT_DIR):$(RES_DIR) $(MAIN_CLASS)
 
 test: compile
 	@echo "Running requirements verification tests..."
-	$(JAVA) -cp $(OUT_DIR) com.audy.test.RequirementsVerification
+	$(JAVA) -cp $(OUT_DIR):$(RES_DIR) com.audy.test.RequirementsVerification
 
 clean:
 	@echo "Removing the $(OUT_DIR)/ directory..."

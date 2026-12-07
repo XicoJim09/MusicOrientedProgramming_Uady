@@ -70,7 +70,7 @@ A critical question arises: **If Deezer provides unauthenticated access and supe
 No API keys or configuration files are required. The system compiles and runs immediately:
 ```powershell
 javac -d out (Get-ChildItem -Path src/main/java -Recurse -Filter *.java | Select-Object -ExpandProperty FullName)
-java -cp out com.audy.Main
+java -cp "out;src/main/resources" com.audy.Main
 ```
 
 ### Mode 2: Optional Spotify Configuration
@@ -78,7 +78,7 @@ To enable the optional modular Spotify client:
 1. Copy `config.properties.example` to `config.properties`.
 2. Populate your credentials obtained from the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard):
 ```properties
-spotify.client.id=your_client_id_here
-spotify.client.secret=your_client_secret_here
+SPOTIFY_CLIENT_ID=your_client_id_here
+SPOTIFY_CLIENT_SECRET=your_client_secret_here
 ```
 The `SpotifyAPIClient` automatically detects the properties file or falls back to system environment variables (`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`).

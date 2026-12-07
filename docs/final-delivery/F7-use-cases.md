@@ -2,7 +2,7 @@
 
 This document details the consolidated specification of **AUDY's Use Cases** for the final release, updated to reflect the operational MVC implementation and mapped directly to their corresponding **Functional Requirements (RF)**.
 
-> **Note on Task F7.1**: The existing PDF documentation and use case diagram artifacts (`docs/casos-de-uso/AUDY-casos-de-uso.png` and `docs/requirements/`) have been verified and are completely readable with no corruption or rendering defects.
+> **Note on Task F7.1**: The existing use case diagram documentation and requirements artifacts (`docs/casos-de-uso/AUDY-casos-de-uso.png` and `docs/requirements/`) have been verified and are completely readable with no corruption or rendering defects.
 
 ---
 
