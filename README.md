@@ -106,12 +106,8 @@ The comprehensive technical documentation is organized inside the [`docs/final-d
 |---|---|---|
 | **F1** | [Final Requirements](docs/final-delivery/F1-final-requirements.md) | Consolidated 11 RF and 5 RNF, acceptance criteria, and latency bounds |
 | **F2** | [API Connections & Justification](docs/final-delivery/F2-api-connections.md) | Multi-API integration (Deezer, Spotify, MusicBrainz) & technical justification |
-<<<<<<< HEAD
 | **F3** | [Recommendation Engine](docs/final-delivery/F3-recommendation-engine.md) | Genre and subgenre discovery, artist diversity, adaptive popularity (RF-07) |
-=======
-| **F3** | [Recommendation Engine](docs/final-delivery/F3-recommendation-engine.md) | 100% dynamic collaborative graph, peer sampling, adaptive popularity (RF-07) |
 | **F4** | [GUI Implementation & Visuals](src/main/java/com/audy/views/) | Java Swing interface from mockups (home, predict, matches, recommendations, detail, and loading/error states) |
->>>>>>> 96d38d46249cd4927bad376d4d1eaf87b312db4c
 | **F5** | [MVC Architecture](docs/final-delivery/F5-mvc-architecture.md) | Layer responsibilities, user journey flows, and persistence / BD* clarification |
 | **F6** | [UML & Design Evolution](docs/final-delivery/F6-uml-and-design-evolution.md) | Final UML class diagram, 3-sprint evolution, and architectural justification |
 | **F7** | [Updated Use Cases](docs/final-delivery/F7-use-cases.md) | Use case specifications CU-01 to CU-03 with main and alternative flows |
