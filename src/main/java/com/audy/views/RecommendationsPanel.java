@@ -16,8 +16,12 @@ public class RecommendationsPanel extends JPanel {
     private final JPanel referenceContainer;
     private final JPanel recsContainer;
     private final JLabel basedOn = UIHelper.caption("");
+    private final JLabel moreStatus = UIHelper.caption("");
+    private final JButton findMoreButton;
+    private final JScrollPane scroll;
     private Consumer<Track> onTrackSelected;
     private Runnable onBackHome;
+    private Runnable onFindMore;
 
     public RecommendationsPanel() {
         setBackground(UIHelper.BG_PRIMARY);
@@ -41,10 +45,20 @@ public class RecommendationsPanel extends JPanel {
         heading.add(basedOn);
         heading.add(Box.createVerticalStrut(14));
         right.add(heading, BorderLayout.NORTH);
-        JScrollPane scroll = new JScrollPane(recsContainer);
+        scroll = new JScrollPane(recsContainer);
         scroll.setBorder(BorderFactory.createMatteBorder(1,0,0,0,UIHelper.BORDER));
         scroll.getVerticalScrollBar().setUnitIncrement(16);
         right.add(scroll);
+
+        findMoreButton = UIHelper.createButton("Buscar más", UIHelper.ACCENT, Color.WHITE);
+        findMoreButton.addActionListener(e -> { if (onFindMore != null) onFindMore.run(); });
+        JPanel actions = UIHelper.createPanel(UIHelper.BG_PRIMARY);
+        actions.setLayout(new BorderLayout(12, 0));
+        actions.setBorder(BorderFactory.createEmptyBorder(8, 0, 0, 0));
+        actions.add(moreStatus, BorderLayout.CENTER);
+        actions.add(findMoreButton, BorderLayout.EAST);
+        right.add(actions, BorderLayout.SOUTH);
+
         body.add(referenceContainer, BorderLayout.WEST);
         body.add(right);
         add(UIHelper.frame(body, true));
@@ -54,11 +68,21 @@ public class RecommendationsPanel extends JPanel {
 
     public void setOnTrackSelected(Consumer<Track> handler) { this.onTrackSelected = handler; }
     public void setOnBackHome(Runnable handler)             { this.onBackHome = handler; }
+    public void setOnFindMore(Runnable handler)             { this.onFindMore = handler; }
+
+    public void setFindingMore(boolean finding) {
+        findMoreButton.setEnabled(!finding);
+        setMoreStatus(finding ? "Buscando más canciones…" : "");
+    }
+
+    public void setMoreStatus(String message) {
+        moreStatus.setText(message);
+    }
 
     /** Populates the panel with the reference track and its recommendations. */
     public void setData(Track reference, List<Track> recommendations) {
         referenceContainer.removeAll();
-        recsContainer.removeAll();
+        setFindingMore(false);
 
         basedOn.setText("A partir de " + reference.getTitle());
         referenceContainer.setPreferredSize(new Dimension(230, 300));
@@ -67,13 +91,19 @@ public class RecommendationsPanel extends JPanel {
         referenceContainer.add(UIHelper.caption("TU CANCIÓN DE PARTIDA"));
         referenceContainer.add(UIHelper.createLabel(reference.getTitle(), UIHelper.HEADING_FONT, UIHelper.TEXT_PRIMARY));
         referenceContainer.add(UIHelper.caption(reference.getArtist().getName()));
+        referenceContainer.revalidate();
+        setRecommendations(recommendations);
+    }
+
+    public void setRecommendations(List<Track> recommendations) {
+        recsContainer.removeAll();
         if (recommendations == null || recommendations.isEmpty()) {
             recsContainer.add(buildEmptyState());
         } else {
             for (Track track : recommendations) recsContainer.add(MatchesPanel.trackRow(track, onTrackSelected));
         }
-        referenceContainer.revalidate();
         recsContainer.revalidate();
+        scroll.getViewport().setViewPosition(new Point());
         repaint();
     }
 

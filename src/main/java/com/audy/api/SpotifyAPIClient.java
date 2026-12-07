@@ -319,7 +319,9 @@ public class SpotifyAPIClient {
         }
 
         if (id.isEmpty() || name.isEmpty()) return null;
-        return new Track(id, name, artist, new ArrayList<>(), popularity, previewUrl, playerUrl, coverImage);
+        Track track = new Track(id, name, artist, new ArrayList<>(), popularity, previewUrl, playerUrl, coverImage);
+        track.setIsrc(JsonParser.getString(JsonParser.getObject(trackObj, "external_ids"), "isrc"));
+        return track;
     }
 
     private List<String> extractStringList(List<Object> list) {

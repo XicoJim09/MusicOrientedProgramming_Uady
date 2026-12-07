@@ -1,6 +1,7 @@
 JAVAC = javac
 JAVA = java
 SRC_DIR = src/main/java
+RESOURCES_DIR = src/main/resources
 OUT_DIR = out
 MAIN_CLASS = com.audy.Main
 
@@ -12,6 +13,7 @@ compile:
 	@echo "Compiling the Audy project..."
 	@mkdir -p $(OUT_DIR)
 	$(JAVAC) -d $(OUT_DIR) $(SOURCES)
+	cp -R $(RESOURCES_DIR)/. $(OUT_DIR)/
 	@echo "Compilation completed successfully!"
 
 run: compile

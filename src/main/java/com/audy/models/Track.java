@@ -14,6 +14,8 @@ public class Track {
     private String previewUrl;
     private String playerUrl;
     private String coverImage;
+    private String deezerAlbumId = "";
+    private String isrc = "";
 
     public Track(String id, String title, Artist artist, List<String> genres,
                  int popularity, String previewUrl, String playerUrl, String coverImage) {
@@ -50,6 +52,12 @@ public class Track {
 
     public String getCoverImage() { return coverImage; }
     public void setCoverImage(String coverImage) { this.coverImage = coverImage; }
+
+    public String getDeezerAlbumId() { return deezerAlbumId; }
+    public void setDeezerAlbumId(String deezerAlbumId) { this.deezerAlbumId = deezerAlbumId; }
+
+    public String getIsrc() { return isrc; }
+    public void setIsrc(String isrc) { this.isrc = isrc; }
 
     //  Ensures no duplicate tracks appear in recommendations (RNF-03) by checking both Spotify ID and normalized Title + Artist name.
     @Override

@@ -20,11 +20,12 @@ Audy comes pre-configured with the **Deezer Music API** as the primary dynamic d
 # Compile
 $sources = Get-ChildItem -Path "src/main/java" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName }
 javac -d out -sourcepath src/main/java $sources
+Copy-Item -Path "src/main/resources/*" -Destination out -Recurse -Force
 
 # Run the application
 java -cp out com.audy.Main
 
-# Run requirements verification test suite (37 tests)
+# Run requirements verification test suite (77 tests)
 java -cp out com.audy.test.RequirementsVerification
 ```
 
@@ -65,7 +66,7 @@ MusicOrientedProgramming_Uady/
 │   ├── services/                          # Business logic
 │   │   └── DiscoveryEngine.java           # Dynamic discovery, filtering & recommendations
 │   ├── test/                              # Verification tests (F8)
-│   │   └── RequirementsVerification.java  # 37 automated tests
+│   │   └── RequirementsVerification.java  # 77 automated tests
 │   ├── util/                              # Utilities
 │   │   └── JsonParser.java               # Lightweight recursive-descent JSON parser
 │   └── views/                             # Swing UI (F4)
@@ -104,7 +105,7 @@ The comprehensive technical documentation is organized inside the [`docs/final-d
 |---|---|---|
 | **F1** | [Final Requirements](docs/final-delivery/F1-final-requirements.md) | Consolidated 11 RF and 5 RNF, acceptance criteria, and latency bounds |
 | **F2** | [API Connections & Justification](docs/final-delivery/F2-api-connections.md) | Multi-API integration (Deezer, Spotify, MusicBrainz) & technical justification |
-| **F3** | [Recommendation Engine](docs/final-delivery/F3-recommendation-engine.md) | 100% dynamic collaborative graph, peer sampling, adaptive popularity (RF-07) |
+| **F3** | [Recommendation Engine](docs/final-delivery/F3-recommendation-engine.md) | Genre and subgenre discovery, artist diversity, adaptive popularity (RF-07) |
 | **F5** | [MVC Architecture](docs/final-delivery/F5-mvc-architecture.md) | Layer responsibilities, user journey flows, and persistence / BD* clarification |
 | **F6** | [UML & Design Evolution](docs/final-delivery/F6-uml-and-design-evolution.md) | Final UML class diagram, 3-sprint evolution, and architectural justification |
 | **F7** | [Updated Use Cases](docs/final-delivery/F7-use-cases.md) | Use case specifications CU-01 to CU-03 with main and alternative flows |
@@ -115,11 +116,11 @@ The comprehensive technical documentation is organized inside the [`docs/final-d
 
 ## Technical Highlights
 
-- **100% Dynamic Recommendation Graph** — No hardcoded knowledge base; recommendations are dynamically extracted from Deezer's collaborative listening graph and peer artists.
+- **Genre-based recommendations** — Discovery starts with the selected song's subgenre and genre. Artist radio and related artists supplement the catalog when it has too few eligible artists.
 - **Zero external dependencies** — Pure Java 11+ (`java.net.http`, `javax.swing`) for guaranteed portability and immediate compilation.
 - **Custom JSON parser** — Robust recursive-descent parser without Jackson/Gson dependencies.
 - **Multi-API Modular Architecture (RNF-05)** — Seamless integration across Deezer API, Spotify Web API, and MusicBrainz API.
 - **Adaptive popularity filtering (RF-07)** — Real popularity scores (0–100) mapped from Deezer stream ranks, dynamically bounded according to the seed song.
 - **Debounced non-interfering autocomplete (RNF-04)** — Custom non-focus-stealing floating window ensuring fluid typing without mouse grab conflicts.
 - **Direct Web & Preview Playback** — External player links (`https://www.deezer.com/track/...`) and 30-second audio previews.
-- **37 automated verification tests (F8)** — Covering JSON parsing, deduplication, debounce timing, error recovery, and model constraints.
+- **77 automated verification tests** covering JSON parsing, deduplication, debounce timing, error recovery, model constraints, track-based genre matching, and artist diversity across batches.
