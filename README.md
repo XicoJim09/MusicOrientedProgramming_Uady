@@ -1,22 +1,37 @@
-<img width="1075" height="358" alt="AUDY HUD2" src="https://github.com/user-attachments/assets/db02d72b-9a99-48ed-acad-71be15b1610c" />
+<p align="center">
+  <img width="1075" height="358" alt="AUDY HUD2" src="https://github.com/user-attachments/assets/db02d72b-9a99-48ed-acad-71be15b1610c" />
+</p>
 
-<h1 align="center">Audy: Musical Recommendation and Filtering System based on Song Metadata Analysis</h1>
+<h1 align="center">🎧 AUDY: Musical Recommendation & Filtering System</h1>
 
 <p align="center">
-  <strong>Audy</strong> is a music discovery tool developed for the Object-Oriented Programming course.
+  <strong>Start from a song you already know. Discover your next favorite track.</strong>
 </p>
 
 <p align="center">
-  The system allows users to start from a song they already know and discover similar music, as well as explore related genres, subgenres, artists, and other musical connections.
+  <a href="https://audy-web.onrender.com">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-AUDY_WEB-1DB954?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo" />
+  </a>
+  <img src="https://img.shields.io/badge/Java-11%2B%20%7C%2021-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Spring_Boot-Web_API-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/Docker-Deployed-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/UADY-OOP_Project-003366?style=for-the-badge" alt="UADY" />
+</p>
+
+<p align="center">
+  <strong>Audy</strong> is a music discovery tool developed for the Object-Oriented Programming course at <strong>UADY</strong>.<br/>
+  It analyzes song metadata and dynamic listening graphs to recommend similar tracks, related artists, genres, and subgenres.
 </p>
 
 ---
 
-## Documentation
+## 🚀 Try It Now & Explore the Repository
 
-The project documentation is available here:
-
-* [View project documentation](../tercera-entrega-final/README.md)
+| Resource | Description | Link |
+| :--- | :--- | :--- |
+| 🌐 **Live Web App** | Try AUDY directly in your browser *(hosted on Render Free Tier)* | [Launch AUDY Web](https://audy-web.onrender.com) |
+| 📚 **Documentation** | Full technical documentation, requirements (RF/RNF), UML, and tests | [View Project Documentation](../tercera-entrega-final/README.md) |
+| 💻 **Web Source Code** | Spring Boot REST API, HTML5 Canvas UI, and `Dockerfile` | [Go to `web-springboot` branch](../../tree/web-springboot) |
 
 ---
 
@@ -26,10 +41,10 @@ The project documentation is available here:
 | :--- | :--- |
 | **Gil Juárez Joshua Nabil** | Product Owner |
 | **Jiménez Hernández Xicoténcatl** | Scrum Master |
-| **Antochiw Flores Andrés** (Leader) | Designer |
+| **Antochiw Flores Andrés** (Leader) | Designer *(Inactive due to illness)*|
 | **Thibault Raphael Didier Alexandre** | Designer |
 | **Couoh Mis Guillermo Moises** | Designer |
-| **Medina Uitz Eleazar** | Designer |
+| ~~**Medina Uitz Eleazar**~~ | ~~Designer~~ *(Inactive/Withdrawn)*|
 
 
 
