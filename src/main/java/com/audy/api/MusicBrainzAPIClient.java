@@ -10,7 +10,11 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -28,6 +32,13 @@ public class MusicBrainzAPIClient {
     private final HttpClient httpClient;
     private long lastRequestTime = 0;
     private String lastValidJsonResponse = "";
+    private final Map<String, List<String>> recordingGenres = Collections.synchronizedMap(
+            new LinkedHashMap<String, List<String>>(32, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, List<String>> eldest) {
+                    return size() > 128;
+                }
+            });
 
     public MusicBrainzAPIClient() {
         this.httpClient = HttpClient.newBuilder()
@@ -65,7 +76,7 @@ public class MusicBrainzAPIClient {
                 return response.body();
             }
 
-            if (attempt < maxRetries) {
+            if (attempt < maxRetries && (response.statusCode() == 503 || response.statusCode() == 429)) {
                 System.out.println("   [MusicBrainz busy (HTTP " + response.statusCode()
                         + "), retrying in 2s... (" + attempt + "/" + maxRetries + ")]");
                 Thread.sleep(2000);
@@ -77,12 +88,71 @@ public class MusicBrainzAPIClient {
         return "";
     }
 
-    /**
-     * Queries MusicBrainz for verified musical genres of ANY artist (RF-06 & RF-07).
-     * FIX: generic two-step lookup — search artist by name → lookup by MBID with genres.
-     */
+    /** Finds the exact recording by ISRC and keeps its strongest genre tags. */
     @SuppressWarnings("unchecked")
+    public List<String> fetchRecordingGenres(String isrc) throws APIClientException {
+        if (isrc == null) return List.of();
+        String code = isrc.replace("-", "").strip().toUpperCase(Locale.ROOT);
+        if (!code.matches("[A-Z]{2}[A-Z0-9]{3}\\d{7}")) return List.of();
+
+        List<String> cached = recordingGenres.get(code);
+        if (cached != null) return cached;
+
+        try {
+            String query = URLEncoder.encode("isrc:" + code, StandardCharsets.UTF_8);
+            String url = BASE_URL + "/recording?query=" + query + "&limit=5&fmt=json";
+            Map<String, Object> search = JsonParser.parseObject(executeGetWithRetry(url));
+            List<String> genres = List.of();
+            for (Object item : JsonParser.getArray(search, "recordings")) {
+                if (!(item instanceof Map)) continue;
+                Map<String, Object> recording = (Map<String, Object>) item;
+                String mbid = JsonParser.getString(recording, "id");
+                if (mbid.isBlank() || !JsonParser.getArray(recording, "isrcs").contains(code)) continue;
+                Map<String, Object> detail = JsonParser.parseObject(executeGetWithRetry(
+                        BASE_URL + "/recording/" + mbid + "?inc=genres&fmt=json"));
+                genres = strongestGenres(JsonParser.getArray(detail, "genres"));
+                break;
+            }
+            recordingGenres.put(code, genres);
+            return genres;
+        } catch (APIClientException e) {
+            throw e;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new APIClientException("MusicBrainz request interrupted.", e, true);
+        } catch (Exception e) {
+            throw new APIClientException("Failed to fetch recording genres from MusicBrainz.", e, true);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<String> strongestGenres(List<Object> items) {
+        List<Map<String, Object>> genres = new ArrayList<>();
+        for (Object item : items) {
+            if (item instanceof Map) genres.add((Map<String, Object>) item);
+        }
+        genres.sort(Comparator.comparingInt((Map<String, Object> genre) ->
+                JsonParser.getInt(genre, "count", 1)).reversed());
+        if (genres.isEmpty()) return List.of();
+        int minimumVotes = Math.max(1, (JsonParser.getInt(genres.get(0), "count", 1) + 1) / 2);
+        List<String> names = new ArrayList<>();
+        for (Map<String, Object> genre : genres) {
+            if (JsonParser.getInt(genre, "count", 1) < minimumVotes) break;
+            String name = JsonParser.getString(genre, "name");
+            if (!name.isBlank()) names.add(name);
+        }
+        return List.copyOf(names);
+    }
+
+    /** Retained for callers that used the former artist-based lookup. */
     public List<String> fetchTrackTags(String trackTitle, String artistName) throws APIClientException {
+        return fetchArtistGenres(artistName);
+    }
+
+    /** Looks up the artist's genres as a fallback for missing recording and album data. */
+    @SuppressWarnings("unchecked")
+    public List<String> fetchArtistGenres(String artistName) throws APIClientException {
+        if (artistName == null || artistName.isBlank()) return List.of();
         try {
             // Step 1: Search for the artist by name to obtain their MBID
             String encodedArtist = URLEncoder.encode(artistName, StandardCharsets.UTF_8);
