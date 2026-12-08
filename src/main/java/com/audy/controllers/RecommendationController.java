@@ -4,8 +4,10 @@ import com.audy.api.APIClientException;
 import com.audy.models.Track;
 import com.audy.services.DiscoveryEngine;
 import com.audy.views.MainFrame;
+import com.audy.views.RecommendationsPanel;
 
 import javax.swing.*;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -16,6 +18,9 @@ public class RecommendationController {
 
     private final MainFrame mainFrame;
     private final DiscoveryEngine engine;
+    private final List<Track> shownTracks = new ArrayList<>();
+    private Track currentReference;
+    private SwingWorker<List<Track>, Void> activeRequest;
 
     public RecommendationController(MainFrame mainFrame, DiscoveryEngine engine) {
         this.mainFrame = mainFrame;
@@ -27,6 +32,7 @@ public class RecommendationController {
         // RF-09: Track selected from recommendations list → show detail
         mainFrame.getRecommendationsPanel().setOnTrackSelected(this::showDetail);
         mainFrame.getRecommendationsPanel().setOnBackHome(this::goHome);
+        mainFrame.getRecommendationsPanel().setOnFindMore(this::findMore);
 
         // Detail navigation
         mainFrame.getDetailPanel().setOnBack(this::goBackToRecommendations);
@@ -38,22 +44,74 @@ public class RecommendationController {
      * Executed asynchronously via SwingWorker to keep the UI responsive (RNF-01).
      */
     public void generateRecommendations(Track referenceTrack) {
+        clearRecommendationSession();
         mainFrame.showLoading("12");
 
-        new SwingWorker<List<Track>, Void>() {
+        activeRequest = new SwingWorker<List<Track>, Void>() {
             @Override protected List<Track> doInBackground() throws Exception {
                 return engine.generateRecommendations(referenceTrack);
             }
             @Override protected void done() {
+                if (activeRequest != this) return;
+                activeRequest = null;
                 try {
-                    mainFrame.showRecommendations(referenceTrack, get());
+                    List<Track> recommendations = get();
+                    currentReference = referenceTrack;
+                    shownTracks.addAll(recommendations);
+                    mainFrame.showRecommendations(referenceTrack, recommendations);
                 } catch (Exception ex) {
                     mainFrame.showError(
                             "Recommendation error: " + extractMessage(ex),
                             () -> generateRecommendations(referenceTrack));
                 }
             }
-        }.execute();
+        };
+        activeRequest.execute();
+    }
+
+    private void findMore() {
+        if (currentReference == null || activeRequest != null) return;
+
+        Track reference = currentReference;
+        List<Track> previouslyShown = List.copyOf(shownTracks);
+        RecommendationsPanel panel = mainFrame.getRecommendationsPanel();
+        panel.setFindingMore(true);
+
+        activeRequest = new SwingWorker<List<Track>, Void>() {
+            @Override protected List<Track> doInBackground() throws Exception {
+                return engine.generateMoreRecommendations(reference, previouslyShown);
+            }
+
+            @Override protected void done() {
+                if (activeRequest != this) return;
+                activeRequest = null;
+                panel.setFindingMore(false);
+
+                try {
+                    List<Track> batch = get();
+                    if (batch.isEmpty()) {
+                        panel.setMoreStatus("No se encontraron más canciones.");
+                        return;
+                    }
+                    panel.setRecommendations(batch);
+                    shownTracks.addAll(batch);
+                } catch (Exception ex) {
+                    panel.setMoreStatus("No se pudieron cargar. Intenta de nuevo.");
+                }
+            }
+        };
+        activeRequest.execute();
+    }
+
+    private void clearRecommendationSession() {
+        if (activeRequest != null) {
+            SwingWorker<List<Track>, Void> request = activeRequest;
+            activeRequest = null;
+            request.cancel(true);
+            mainFrame.getRecommendationsPanel().setFindingMore(false);
+        }
+        currentReference = null;
+        shownTracks.clear();
     }
 
     // RF-09: Show song detail.
@@ -67,6 +125,7 @@ public class RecommendationController {
     }
 
     private void goHome() {
+        clearRecommendationSession();
         mainFrame.getHomePanel().clearSearch();
         mainFrame.showScreen(MainFrame.HOME);
     }

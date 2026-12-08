@@ -10,7 +10,7 @@ This directory consolidates the official documentation for the **Third & Final D
 |---|---|---|
 | **F1** | [F1 · Final Requirements](F1-final-requirements.md) | Consolidated 11 Functional Requirements (RF) and 5 Non-Functional Requirements (RNF), quantitative network boundaries, and acceptance criteria. |
 | **F2** | [F2 · API Connections & Justification](F2-api-connections.md) | Technical architecture of Deezer, Spotify, and MusicBrainz clients; formal justification of the Deezer pivot; why Spotify is retained. |
-| **F3** | [F3 · Recommendation Engine](F3-recommendation-engine.md) | Specification of the 100% dynamic collaborative filtering graph, randomized peer sampling, strict deduplication, and adaptive popularity thresholds (RF-07). |
+| **F3** | [F3 · Recommendation Engine](F3-recommendation-engine.md) | Genre and subgenre discovery, artist diversity, strict deduplication, and adaptive popularity thresholds (RF-07). |
 | **F4** | [F4 · GUI Implementation & Visuals](../../src/main/java/com/audy/views/) | Java Swing desktop interface built from mockups (home, predictive dropdown, matches, recommendations, detail, and loading/error states). |
 | **F5** | [F5 · MVC Architecture & User Journey](F5-mvc-architecture.md) | Strict Model-View-Controller layer separation, interactive user flows, and clarification on the cloud-native database / persistence concept («BD*»). |
 | **F6** | [F6 · Final UML & Design Evolution](F6-uml-and-design-evolution.md) | Complete final system UML class diagram (Mermaid), architectural evolution across the 3 deliveries, and OOP justification. |
@@ -26,13 +26,16 @@ This directory consolidates the official documentation for the **Third & Final D
 ## Quick Compilation & Test Verification
 
 ```powershell
-# Compile all Java sources
-$sources = Get-ChildItem -Path "src/main/java" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName }
+# Compile the desktop Java sources
+$sources = Get-ChildItem -Path "src/main/java" -Recurse -Filter "*.java" |
+    Where-Object { $_.Name -notin 'AudyWebApplication.java', 'AudyRestController.java' } |
+    ForEach-Object { $_.FullName }
 javac -d out -sourcepath src/main/java $sources
+Copy-Item -Path "src/main/resources/*" -Destination out -Recurse -Force
 
 # Launch AUDY application
 java -cp "out;src/main/resources" com.audy.Main
 
-# Execute automated test suite (37 tests)
-java -cp "out;src/main/resources" com.audy.test.RequirementsVerification
+# Execute automated test suite (77 tests)
+java -cp out com.audy.test.RequirementsVerification
 ```

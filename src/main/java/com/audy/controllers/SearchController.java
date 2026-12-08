@@ -4,9 +4,8 @@ import com.audy.api.APIClientException;
 import com.audy.models.Track;
 import com.audy.services.DiscoveryEngine;
 import com.audy.views.MainFrame;
-
-import javax.swing.*;
 import java.util.List;
+import javax.swing.*;
 
 /**
  * Controller for search operations (RF-01, RF-02, RF-03, RF-04).

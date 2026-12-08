@@ -5,7 +5,7 @@ RES_DIR = src/main/resources
 OUT_DIR = out
 MAIN_CLASS = com.audy.Main
 
-SOURCES = $(shell find $(SRC_DIR) -name "*.java")
+SOURCES = $(shell find $(SRC_DIR) -name "*.java" ! -name "AudyWebApplication.java" ! -name "AudyRestController.java")
 
 all: run
 
@@ -13,6 +13,7 @@ compile:
 	@echo "Compiling the Audy project..."
 	@mkdir -p $(OUT_DIR)
 	$(JAVAC) -d $(OUT_DIR) $(SOURCES)
+	cp -R $(RES_DIR)/. $(OUT_DIR)/
 	@echo "Compilation completed successfully!"
 
 run: compile

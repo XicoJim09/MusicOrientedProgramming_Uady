@@ -40,13 +40,16 @@ docker run -p 8080:8080 audy-web
 
 ```powershell
 # Compile
-$sources = Get-ChildItem -Path "src/main/java" -Recurse -Filter "*.java" | ForEach-Object { $_.FullName }
+$sources = Get-ChildItem -Path "src/main/java" -Recurse -Filter "*.java" |
+    Where-Object { $_.Name -notin 'AudyWebApplication.java', 'AudyRestController.java' } |
+    ForEach-Object { $_.FullName }
 javac -d out -sourcepath src/main/java $sources
+Copy-Item -Path "src/main/resources/*" -Destination out -Recurse -Force
 
 # Run the application
 java -cp "out;src/main/resources" com.audy.Main
 
-# Run requirements verification test suite (37 tests)
+# Run requirements verification test suite (77 tests)
 java -cp out com.audy.test.RequirementsVerification
 ```
 
@@ -97,9 +100,10 @@ MusicOrientedProgramming_Uady/
 │   │   │   ├── Artist.java                    # Artist with genres
 │   │   │   └── Track.java                     # Track with metadata, deduplication & audio preview
 │   │   ├── services/                          # Business logic
-│   │   │   └── DiscoveryEngine.java           # Dynamic discovery, filtering & recommendations
+│   │   │   ├── DiscoveryEngine.java           # Dynamic discovery, filtering & recommendations
+│   │   │   └── RecommendationRanker.java      # Genre matching, ranking & artist diversity
 │   │   ├── test/                              # Verification tests (F8)
-│   │   │   └── RequirementsVerification.java  # 37 automated tests
+│   │   │   └── RequirementsVerification.java  # 77 automated tests
 │   │   ├── util/                              # Utilities
 │   │   │   └── JsonParser.java                # Lightweight recursive-descent JSON parser
 │   │   └── views/                             # Swing UI (F4)
@@ -148,7 +152,7 @@ The comprehensive technical documentation is organized inside the [`docs/final-d
 |---|---|---|
 | **F1** | [Final Requirements](docs/final-delivery/F1-final-requirements.md) | Consolidated 11 RF and 5 RNF, acceptance criteria, and latency bounds |
 | **F2** | [API Connections & Justification](docs/final-delivery/F2-api-connections.md) | Multi-API integration (Deezer, Spotify, MusicBrainz) & technical justification |
-| **F3** | [Recommendation Engine](docs/final-delivery/F3-recommendation-engine.md) | 100% dynamic collaborative graph, peer sampling, adaptive popularity (RF-07) |
+| **F3** | [Recommendation Engine](docs/final-delivery/F3-recommendation-engine.md) | Genre and subgenre discovery, artist diversity, adaptive popularity (RF-07) |
 | **F4** | [GUI Implementation & Visuals](src/main/java/com/audy/views/) | Java Swing interface & Spring Boot web UI from mockups (home, predict, matches, recommendations, detail, and loading/error states) |
 | **F5** | [MVC Architecture](docs/final-delivery/F5-mvc-architecture.md) | Layer responsibilities, user journey flows, and persistence / BD* clarification |
 | **F6** | [UML & Design Evolution](docs/final-delivery/F6-uml-and-design-evolution.md) | Final UML class diagram, 3-sprint evolution, and architectural justification |
@@ -161,12 +165,12 @@ The comprehensive technical documentation is organized inside the [`docs/final-d
 
 ## Technical Highlights
 
-- **100% Dynamic Recommendation Graph** — No hardcoded knowledge base; recommendations are dynamically extracted from Deezer's collaborative listening graph and peer artists.
-- **Zero external dependencies (Core & Desktop)** — The `DiscoveryEngine` and Java Swing desktop app run on pure Java 11+ (`java.net.https`, `javax.swing`) for guaranteed portability and immediate compilation.
+- **Genre-based recommendations** — Discovery starts with the selected song's subgenre and genre. Artist radio and related artists supplement the catalog when it has too few eligible artists.
+- **Zero external dependencies (Core & Desktop)** — The `DiscoveryEngine` and Java Swing desktop app run on pure Java 11+ (`java.net.http`, `javax.swing`) for guaranteed portability and immediate compilation.
 - **Dual Desktop & Web Architecture** — Shares the exact same `DiscoveryEngine` core across a zero-dependency Java Swing desktop app and a Spring Boot REST + HTML5 Canvas web interface deployed on Render via Docker.
 - **Custom JSON parser** — Robust recursive-descent parser without Jackson/Gson dependencies in the core engine.
 - **Multi-API Modular Architecture (RNF-05)** — Seamless integration across Deezer API, Spotify Web API, and MusicBrainz API.
 - **Adaptive popularity filtering (RF-07)** — Real popularity scores (0–100) mapped from Deezer stream ranks, dynamically bounded according to the seed song.
 - **Debounced non-interfering autocomplete (RNF-04)** — Custom non-focus-stealing floating window ensuring fluid typing without mouse grab conflicts.
 - **Direct Web & Preview Playback** — External player links (`https://www.deezer.com/track/...`) and 30-second audio previews.
-- **37 automated verification tests (F8)** — Covering JSON parsing, deduplication, debounce timing, error recovery, and model constraints.
+- **77 automated verification tests** covering JSON parsing, deduplication, debounce timing, error recovery, model constraints, track-based genre matching, and artist diversity across batches.
