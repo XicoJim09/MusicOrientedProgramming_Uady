@@ -33,6 +33,7 @@
 | 📚 **Documentation** | Full technical documentation, requirements (RF/RNF), UML, and tests | [View Project Documentation](../tercera-entrega-final/README.md) |
 | 💻 **Web Source Code** | Spring Boot REST API, HTML5 Canvas UI, and `Dockerfile` | [Go to `web-springboot` branch](../../tree/web-springboot) |
 | 📋 **Sprint Logbook** | Complete team logbook & progress tracking (Deliveries 1, 2 & 3) | [View Full Sprint Logbook](../tercera-entrega-final/docs/final-delivery/Complete_sprint_logbook.md) |
+| 🎥 **Video Presentation** | Final presentation & live demo (Java Swing, Web on Render & tests) | [Watch on YouTube](https://www.youtube.com/watch?v=egTBNPByfis) |
 
 ---
 
